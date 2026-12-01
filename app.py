@@ -90,6 +90,9 @@ def is_default_dibi_disaster(r, is_admin_mode=False):
       4. Kasus Taman Nasional Way Kambas (status kuning / perlu konfirmasi izin staf).
       Seluruh kejadian logbook lainnya (>= Mei 2026 wewenang magang) dicentang secara default.
     """
+    if r.get('is_duplicate_in_db'):
+        return False
+
     if is_admin_mode:
         return True
 
@@ -126,6 +129,9 @@ def get_magang_permission_tag(r, is_admin_mode=False):
        - Jika Baru   -> 🟢 Boleh Input (Baru)
     """
     st_type = str(r.get('status_tipe', 'BARU')).upper()
+
+    if r.get('is_duplicate_in_db') and st_type != 'UPDATE':
+        return "Dilewati (Sudah Ada di DB)"
 
     if is_admin_mode:
         if st_type == 'UPDATE':
@@ -2085,14 +2091,16 @@ if records:
                 ok, upd_cnt, ins_cnt, msg, exec_details = res_tuple
             else:
                 ok, upd_cnt, ins_cnt, msg = res_tuple
-                exec_details = {'inserted': [], 'updated': [], 'skipped_update': []}
+                exec_details = {'inserted': [], 'updated': [], 'skipped_update': [], 'skipped_duplicate': []}
 
             if ok:
-                st.success(f"**Penyimpanan Database Berhasil!**\n\n- **Data Baru Dimasukkan (INSERT):** {ins_cnt} baris (ID baru dibuat)\n- **Data Diperbarui (UPDATE):** {upd_cnt} baris (ID database asli dipertahankan)\n- **Tabel Target:** `{db_schema}.{db_table}`\n\nData telah tersimpan di PostgreSQL dan dapat langsung disegarkan (refresh F5) pada QGIS layer `dibi2024`.")
-
                 ins_list = exec_details.get('inserted', [])
                 upd_list = exec_details.get('updated', [])
                 skip_list = exec_details.get('skipped_update', [])
+                dup_list = exec_details.get('skipped_duplicate', [])
+
+                dup_summary_line = f"\n- **Data Dilewati karena Duplikat di DB:** {len(dup_list)} baris (sudah tercatat sebelumnya)" if dup_list else ""
+                st.success(f"**Penyimpanan Database Berhasil!**\n\n- **Data Baru Dimasukkan (INSERT):** {ins_cnt} baris (ID baru dibuat)\n- **Data Diperbarui (UPDATE):** {upd_cnt} baris (ID database asli dipertahankan){dup_summary_line}\n- **Tabel Target:** `{db_schema}.{db_table}`\n\nData telah tersimpan di PostgreSQL dan dapat langsung disegarkan (refresh F5) pada QGIS layer `dibi2024`.")
 
                 res_col_ins, res_col_upd = st.columns(2)
                 with res_col_ins:
@@ -2122,6 +2130,12 @@ if records:
                         st.dataframe(df_upd_res, use_container_width=True, hide_index=True)
                     else:
                         st.caption("Tidak ada data yang di-UPDATE pada eksekusi ini.")
+
+                if dup_list:
+                    with st.expander(f"Data BARU (INSERT) yang Dilewati — Sudah Ada di {db_table} ({len(dup_list)} baris)", expanded=True):
+                        st.caption(f"Kejadian berikut tidak dimasukkan ulang karena data serupa (tanggal, wilayah, jenis bencana, dan detail kejadian) sudah tercatat di `{db_schema}.{db_table}`.")
+                        df_dup_res = pd.DataFrame(dup_list)[['No', 'Kejadian', 'Kabupaten/Kota', 'Tanggal', 'Keterangan', 'ID']]
+                        st.dataframe(df_dup_res, use_container_width=True, hide_index=True)
 
                 if skip_list:
                     with st.expander(f"Data UPDATE yang Dilewati ({len(skip_list)} baris — belum ada di tabel {db_table})", expanded=False):

@@ -2,6 +2,7 @@ import os
 import json
 import uuid
 import re
+from difflib import SequenceMatcher
 from datetime import datetime
 import pandas as pd
 import psycopg2
@@ -47,6 +48,120 @@ if os.path.exists(schema_path):
             SCHEMA_COLS = [c['name'] for c in schema_data['dibi2024']['columns']]
     except Exception:
         pass
+
+def _norm_area_text(val):
+    """Normalisasi nama kecamatan/desa untuk pencocokan anti-duplikat."""
+    txt = str(val or '').lower()
+    txt = re.sub(r'\b(kec\.?|kecamatan|kel\.?|kelurahan|desa|ds\.?|kampung|kp\.?)\b', ' ', txt)
+    txt = re.sub(r'[^a-z0-9\s]+', ' ', txt)
+    return re.sub(r'\s+', ' ', txt).strip()
+
+def _extract_hhmm(dt_val, jam_val=None):
+    """Ambil jam:menit (HH:MM) dari field jam atau dt."""
+    for src in (jam_val, dt_val):
+        m = re.search(r'(\d{1,2})[:.](\d{2})', str(src or ''))
+        if m:
+            hh, mm = int(m.group(1)), int(m.group(2))
+            if 0 <= hh <= 23 and 0 <= mm <= 59:
+                return f"{hh:02d}:{mm:02d}"
+    return ""
+
+def _impact_signature(rec_or_vals):
+    """Tanda tangan angka dampak kejadian untuk verifikasi kemiripan."""
+    if isinstance(rec_or_vals, dict):
+        return (
+            int(rec_or_vals.get('meninggal', 0) or 0),
+            int(rec_or_vals.get('hilang_', 0) or 0),
+            int(rec_or_vals.get('luka_sakit_', 0) or 0),
+            int(rec_or_vals.get('mengungsi_', 0) or 0),
+            int(rec_or_vals.get('menderita_', 0) or 0),
+            int(rec_or_vals.get('rumah_rusak_berat', 0) or 0),
+            int(rec_or_vals.get('rumah_rusak_sedang', 0) or 0),
+            int(rec_or_vals.get('rumah_rusak_ringan', 0) or 0),
+            int(rec_or_vals.get('rumah_trdm', 0) or 0),
+            round(float(rec_or_vals.get('lahan_hektar', 0.0) or 0.0), 2),
+        )
+    return tuple(
+        round(float(v or 0), 2) if idx == 9 else int(v or 0)
+        for idx, v in enumerate(rec_or_vals)
+    )
+
+def _find_existing_duplicate_for_insert(cur, schema, table, rec):
+    """
+    Cek ke tabel target apakah kejadian BARU sudah tercatat di DB
+    berdasarkan wilayah (id_sdi/kab_kota), jenis bencana, tanggal, jam, kecamatan/desa,
+    dampak, dan kemiripan kronologis agar tidak terjadi double input.
+    Mengembalikan tuple (existing_id, created_by) jika duplikat ditemukan, else None.
+    """
+    dt_str = rec.get('dt')
+    dt_date = dt_str.split(' ')[0] if dt_str else None
+    kode_bencana = rec.get('kode_bencana')
+    id_sdi = rec.get('id_sdi')
+    kab = (rec.get('nama_kabupaten') or '').strip()
+
+    if not dt_date or not kode_bencana or (not id_sdi and not kab):
+        return None
+
+    if id_sdi:
+        cur.execute(f"""
+            SELECT id, dt, jam, kecamatan, desa, kronologis,
+                   meninggal, hilang_, luka_sakit_, mengungsi_, menderita_,
+                   rumah_rusak_berat, rumah_rusak_sedang, rumah_rusak_ringan, rumah_trdm,
+                   lahan_hektar, created_by
+            FROM {schema}.{table}
+            WHERE (id_sdi = %s OR kab_kota = %s)
+              AND kode_bencana = %s
+              AND dt::date = %s;
+        """, (str(id_sdi), str(id_sdi), kode_bencana, dt_date))
+    else:
+        cur.execute(f"""
+            SELECT id, dt, jam, kecamatan, desa, kronologis,
+                   meninggal, hilang_, luka_sakit_, mengungsi_, menderita_,
+                   rumah_rusak_berat, rumah_rusak_sedang, rumah_rusak_ringan, rumah_trdm,
+                   lahan_hektar, created_by
+            FROM {schema}.{table}
+            WHERE kab_kota ILIKE %s
+              AND kode_bencana = %s
+              AND dt::date = %s;
+        """, (f"%{kab}%", kode_bencana, dt_date))
+
+    rows = cur.fetchall()
+    if not rows:
+        return None
+
+    rec_kec = _norm_area_text(rec.get('kecamatan'))
+    rec_desa = _norm_area_text(rec.get('desa'))
+    rec_hhmm = _extract_hhmm(rec.get('dt'), rec.get('jam'))
+    rec_kron = re.sub(r'\s+', ' ', str(rec.get('kronologis') or '').lower()).strip()[:400]
+    rec_imp = _impact_signature(rec)
+    kec_tokens_a = set(rec_kec.split())
+
+    for row in rows:
+        db_kec = _norm_area_text(row[3])
+        db_desa = _norm_area_text(row[4])
+        db_hhmm = _extract_hhmm(row[1], row[2])
+        db_kron = re.sub(r'\s+', ' ', str(row[5] or '').lower()).strip()[:400]
+        db_imp = _impact_signature(row[6:16])
+
+        kron_sim = SequenceMatcher(None, rec_kron, db_kron).ratio() if (rec_kron and db_kron) else 0.0
+        imp_same = (rec_imp == db_imp)
+        time_same = bool(rec_hhmm and db_hhmm and rec_hhmm == db_hhmm)
+
+        kec_tokens_b = set(db_kec.split())
+        kec_match = bool(rec_kec and db_kec and (rec_kec == db_kec or rec_kec in db_kec or db_kec in rec_kec or (kec_tokens_a & kec_tokens_b)))
+        desa_match = bool(rec_desa and db_desa and (rec_desa == db_desa or rec_desa in db_desa or db_desa in rec_desa))
+        kec_conflict = bool(rec_kec and db_kec and not kec_match)
+
+        is_dup = (
+            kron_sim >= 0.85
+            or ((kec_match or desa_match) and (time_same or kron_sim >= 0.65 or imp_same))
+            or (not kec_conflict and time_same and (imp_same or kron_sim >= 0.60))
+            or (not rec_kec and not db_kec and imp_same and (not rec_hhmm or not db_hhmm or time_same))
+        )
+        if is_dup:
+            return str(row[0]), row[16]
+
+    return None
 
 def test_connection(host="10.224.18.134", port=5432, dbname="dibi", user="", password="", timeout=5):
     """
@@ -100,16 +215,27 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
             is_update_logbook = (rec.get('status_tipe') == 'UPDATE')
 
             if not is_update_logbook:
-                # KALAU TIDAK ADA TULISAN UPDATE MAUPUN REKAP -> STATUS MUTLAK ADALAH BARU (INSERT)!
+                # KALAU TIDAK ADA TULISAN UPDATE MAUPUN REKAP -> STATUS BARU (INSERT),
+                # tetapi tetap dicek ke DB target agar kejadian serupa tidak ter-insert ganda.
                 rec['status_tipe'] = 'BARU'
                 rec['is_update'] = False
-                rec['db_exists'] = False
-                rec['existing_db_id'] = None
-                if not rec.get('id'):
-                    rec['id'] = str(uuid.uuid4())
-                if not rec.get('detection_reason'):
-                    rec['detection_reason'] = "INPUT BARU (INSERT): Tidak ada keterangan update/rekap di logbook"
-                if not rec.get('diff_summary'):
+                dup_match = _find_existing_duplicate_for_insert(cur, schema, table, rec)
+                if dup_match:
+                    dup_id, dup_creator = dup_match
+                    rec['db_exists'] = True
+                    rec['existing_db_id'] = dup_id
+                    rec['is_duplicate_in_db'] = True
+                    rec['db_created_by'] = dup_creator
+                    rec['id'] = dup_id
+                    rec['detection_reason'] = f"SUDAH ADA DI DB (DUPLIKAT): Data serupa sudah tercatat di {table} (UUID: {dup_id}) - Dilewati"
+                    rec['diff_summary'] = f"Duplikat di {table} (dibuat oleh: {dup_creator or '-'}) - tidak di-insert ulang"
+                else:
+                    rec['db_exists'] = False
+                    rec['existing_db_id'] = None
+                    rec['is_duplicate_in_db'] = False
+                    if not rec.get('id'):
+                        rec['id'] = str(uuid.uuid4())
+                    rec['detection_reason'] = "INPUT BARU (INSERT): Tidak ada keterangan update/rekap di logbook (belum ada di DB)"
                     rec['diff_summary'] = "Data Laporan Baru (Siap INSERT)"
                 rec['created_by'] = current_operator
                 rec['modified_by'] = current_operator
@@ -425,7 +551,7 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
     - Records with db_exists == False (or status_tipe == 'BARU') -> executed as INSERT with new id.
     All wrapped inside a single database transaction with automatic rollback on error.
     """
-    empty_details = {'inserted': [], 'updated': [], 'skipped_update': []}
+    empty_details = {'inserted': [], 'updated': [], 'skipped_update': [], 'skipped_duplicate': []}
     active_records = [r for r in records if r.get('pilih', True)]
     if not active_records:
         msg = "Tidak ada kejadian yang dipilih untuk dieksekusi. Silakan centang minimal satu kejadian."
@@ -444,7 +570,7 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
 
         inserted_count = 0
         updated_count = 0
-        details = {'inserted': [], 'updated': [], 'skipped_update': []}
+        details = {'inserted': [], 'updated': [], 'skipped_update': [], 'skipped_duplicate': []}
 
         for rec in active_records:
             is_upd = (str(rec.get('status_tipe', '')).upper() == 'UPDATE')
@@ -593,7 +719,16 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
                         details['skipped_update'].append(_build_exec_item(rec, rec_id))
                         print(f"Pemberitahuan: Data UPDATE #{rec.get('no')} tidak ditemukan di tabel '{table}'. Dilewati dan TIDAK dibuat baris baru (Sesuai Aturan).")
             else:
-                # INSERT statement (Khusus BARU)
+                # INSERT statement (Khusus BARU) — pastikan belum ada kejadian serupa di tabel target
+                dup_match = _find_existing_duplicate_for_insert(cur, schema, table, rec)
+                if dup_match:
+                    dup_id, dup_creator = dup_match
+                    item = _build_exec_item(rec, dup_id)
+                    item['Keterangan'] = f"Sudah ada di {table} (dibuat oleh: {dup_creator or '-'})"
+                    details['skipped_duplicate'].append(item)
+                    print(f"Pemberitahuan: Data BARU #{rec.get('no')} sudah ada di tabel '{table}' (ID: {dup_id}). Dilewati untuk mencegah duplikat.")
+                    continue
+
                 cur.execute(f"""
                     INSERT INTO {schema}.{table} (
                         id, kode_bencana, nama_kejadian, dt, jam, kab_kota, id_sdi,
