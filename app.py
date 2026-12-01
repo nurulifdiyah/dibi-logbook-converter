@@ -1949,14 +1949,46 @@ if records:
             </div>
         """).strip(), unsafe_allow_html=True)
 
+        db_exec_mode = st.radio(
+            "Jenis Transaksi yang Akan Dikirim:",
+            options=[
+                "Semua Terpilih (INSERT + UPDATE)",
+                "Hanya INSERT (Baru saja)",
+                "Hanya UPDATE (Pembaruan saja)"
+            ],
+            horizontal=True,
+            key="db_exec_mode_radio"
+        )
+
+        if db_exec_mode.startswith("Hanya INSERT"):
+            mode_indexed = [(idx, r) for idx, r in enumerate(records) if r.get('status_tipe') != 'UPDATE']
+        elif db_exec_mode.startswith("Hanya UPDATE"):
+            mode_indexed = [(idx, r) for idx, r in enumerate(records) if r.get('status_tipe') == 'UPDATE']
+        else:
+            mode_indexed = list(enumerate(records))
+
+        mode_selected = [r for _, r in mode_indexed if r.get('pilih', True)]
+        mode_selected_total = len(mode_selected)
+        mode_total = len(mode_indexed)
+
         db_col_info1, db_col_info2 = st.columns([7, 3])
         with db_col_info1:
-            st.info(f"**Target Koneksi:** `postgresql://{db_user}@{db_host}:{db_port}/{db_name}` &bull; Tabel: `\"{db_schema}\".\"{db_table}\"` &bull; Jumlah Dipilih: **{selected_total} baris** (dari total {total_records})")
+            st.info(f"**Target Koneksi:** `postgresql://{db_user}@{db_host}:{db_port}/{db_name}` &bull; Tabel: `\"{db_schema}\".\"{db_table}\"` &bull; Mode: **{db_exec_mode}** &bull; Dipilih: **{mode_selected_total} baris** (dari {mode_total})")
         with db_col_info2:
-            st.metric("Total Akan Diproses", f"{selected_total} baris", delta=f"-{total_records - selected_total} dilewati" if total_records > selected_total else None)
+            st.metric("Total Akan Diproses", f"{mode_selected_total} baris", delta=f"-{mode_total - mode_selected_total} dilewati" if mode_total > mode_selected_total else None)
+
+        def apply_db_pick(indexed_items, value_fn):
+            """Terapkan fungsi penentu centang ke daftar item dan sinkronkan session state."""
+            for idx, rec in indexed_items:
+                val = value_fn(rec)
+                if val is not None:
+                    rec['pilih'] = val
+                    st.session_state[f"db_pick_{idx}"] = val
+            st.session_state['editor_key_idx'] = st.session_state.get('editor_key_idx', 0) + 1
+            st.rerun()
 
         if not st.session_state.get('show_db_confirm_panel', False):
-            if st.button("Pilih Kejadian & Simpan ke Database", type="primary", use_container_width=True, key="btn_open_db_select", disabled=(total_records == 0)):
+            if st.button("Pilih Kejadian & Simpan ke Database", type="primary", use_container_width=True, key="btn_open_db_select", disabled=(mode_total == 0)):
                 st.session_state['show_db_confirm_panel'] = True
                 st.session_state.pop('db_upsert_result', None)
                 for idx, rec in enumerate(records):
@@ -1975,57 +2007,41 @@ if records:
             qcol1, qcol2, qcol3, qcol4 = st.columns([1.5, 2, 2.2, 1.5])
             with qcol1:
                 if st.button("Pilih Semua", use_container_width=True, key="btn_db_pick_all"):
-                    for idx, rec in enumerate(records):
-                        rec['pilih'] = True
-                        st.session_state[f"db_pick_{idx}"] = True
-                    st.session_state['editor_key_idx'] = st.session_state.get('editor_key_idx', 0) + 1
-                    st.rerun()
+                    apply_db_pick(mode_indexed, lambda r: True)
             with qcol2:
                 btn_wewenang_label = "Pilih Sesuai Wewenang" if not is_admin_mode else "Pilih Semua Valid"
                 btn_wewenang_help = "Hanya centang kejadian wewenang anak magang (mulai Mei 2026 ke atas, tanpa Karhutla besar ribuan Ha & Gempa NTT)." if not is_admin_mode else "Centang semua kejadian bencana valid."
                 if st.button(btn_wewenang_label, use_container_width=True, key="btn_db_pick_bencana", help=btn_wewenang_help):
-                    for idx, rec in enumerate(records):
-                        val = is_default_dibi_disaster(rec, is_admin_mode=is_admin_mode)
-                        rec['pilih'] = val
-                        st.session_state[f"db_pick_{idx}"] = val
-                    st.session_state['editor_key_idx'] = st.session_state.get('editor_key_idx', 0) + 1
-                    st.rerun()
+                    apply_db_pick(mode_indexed, lambda r: is_default_dibi_disaster(r, is_admin_mode=is_admin_mode))
             with qcol3:
                 btn_skip_label = "Kosongkan yang Dilewati"
                 btn_skip_help = "Hilangkan centang untuk kejadian Karhutla besar ribuan Ha, Gempa NTT, dan kejadian sebelum Mei 2026."
                 if st.button(btn_skip_label, use_container_width=True, key="btn_db_skip_karhutla", help=btn_skip_help):
-                    for idx, rec in enumerate(records):
-                        val = is_default_dibi_disaster(rec, is_admin_mode=is_admin_mode)
-                        if not val:
-                            rec['pilih'] = False
-                            st.session_state[f"db_pick_{idx}"] = False
-                    st.session_state['editor_key_idx'] = st.session_state.get('editor_key_idx', 0) + 1
-                    st.rerun()
+                    apply_db_pick(mode_indexed, lambda r: False if not is_default_dibi_disaster(r, is_admin_mode=is_admin_mode) else None)
             with qcol4:
                 if st.button("Batal Pilih Semua", use_container_width=True, key="btn_db_pick_none"):
-                    for idx, rec in enumerate(records):
-                        rec['pilih'] = False
-                        st.session_state[f"db_pick_{idx}"] = False
-                    st.session_state['editor_key_idx'] = st.session_state.get('editor_key_idx', 0) + 1
-                    st.rerun()
+                    apply_db_pick(mode_indexed, lambda r: False)
 
-            for idx, rec in enumerate(records):
-                w_tag = rec.get('wewenang_magang') or get_magang_permission_tag(rec, is_admin_mode=is_admin_mode)
-                status_badge = "[BARU]" if rec.get('status_tipe') != 'UPDATE' else "[UPDATE]"
-                dt_clean = str(rec.get('dt', '-'))[:10]
-                label = f"#{rec.get('no', idx + 1)} | {status_badge} | {rec.get('nama_kejadian', '-')} — {rec.get('nama_kabupaten', '-')} ({dt_clean}) | {w_tag}"
-                pick_key = f"db_pick_{idx}"
-                if pick_key not in st.session_state:
-                    st.session_state[pick_key] = bool(rec.get('pilih', True))
-                checked = st.checkbox(label, key=pick_key)
-                rec['pilih'] = checked
+            if not mode_indexed:
+                st.info(f"Tidak ada kejadian yang cocok dengan mode `{db_exec_mode}`.")
+            else:
+                for idx, rec in mode_indexed:
+                    w_tag = rec.get('wewenang_magang') or get_magang_permission_tag(rec, is_admin_mode=is_admin_mode)
+                    status_badge = "[BARU]" if rec.get('status_tipe') != 'UPDATE' else "[UPDATE]"
+                    dt_clean = str(rec.get('dt', '-'))[:10]
+                    label = f"#{rec.get('no', idx + 1)} | {status_badge} | {rec.get('nama_kejadian', '-')} — {rec.get('nama_kabupaten', '-')} ({dt_clean}) | {w_tag}"
+                    pick_key = f"db_pick_{idx}"
+                    if pick_key not in st.session_state:
+                        st.session_state[pick_key] = bool(rec.get('pilih', True))
+                    checked = st.checkbox(label, key=pick_key)
+                    rec['pilih'] = checked
 
-            chosen_records = [r for r in records if r.get('pilih', True)]
+            chosen_records = [r for _, r in mode_indexed if r.get('pilih', True)]
             chosen_total = len(chosen_records)
             chosen_baru = sum(1 for r in chosen_records if r.get('status_tipe') != 'UPDATE')
             chosen_update = sum(1 for r in chosen_records if r.get('status_tipe') == 'UPDATE')
 
-            st.info(f"**Ringkasan Pilihan:** **{chosen_total} dari {total_records} kejadian** akan diproses ({chosen_baru} Baru, {chosen_update} Update).")
+            st.info(f"**Ringkasan Pilihan ({db_exec_mode}):** **{chosen_total} dari {mode_total} kejadian** akan diproses ({chosen_baru} Baru, {chosen_update} Update).")
 
             st.markdown("#### Persetujuan Operator")
             st.caption("Data tidak akan masuk ke database tanpa persetujuan eksplisit dari operator.")
