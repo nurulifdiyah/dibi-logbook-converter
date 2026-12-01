@@ -407,16 +407,29 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
 
     return records
 
-def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi", user="", password="", schema="pdsi_staging", table="dibi2024"):
+def _build_exec_item(rec, rec_id):
+    """Ringkasan baris hasil eksekusi INSERT/UPDATE untuk ditampilkan di UI."""
+    return {
+        'No': str(rec.get('no', '-')),
+        'Kejadian': rec.get('nama_kejadian') or '-',
+        'Kabupaten/Kota': rec.get('nama_kabupaten') or '-',
+        'Tanggal': str(rec.get('dt') or '-')[:10],
+        'Keterangan': rec.get('diff_summary') or '',
+        'ID': str(rec_id),
+    }
+
+def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi", user="", password="", schema="pdsi_staging", table="dibi2024", return_details=False):
     """
     Executes direct UPSERT into PostgreSQL:
     - Records with db_exists == True (or status_tipe == 'UPDATE') -> executed as UPDATE by primary key id.
     - Records with db_exists == False (or status_tipe == 'BARU') -> executed as INSERT with new id.
     All wrapped inside a single database transaction with automatic rollback on error.
     """
+    empty_details = {'inserted': [], 'updated': [], 'skipped_update': []}
     active_records = [r for r in records if r.get('pilih', True)]
     if not active_records:
-        return False, 0, 0, "Tidak ada kejadian yang dipilih untuk dieksekusi. Silakan centang minimal satu kejadian."
+        msg = "Tidak ada kejadian yang dipilih untuk dieksekusi. Silakan centang minimal satu kejadian."
+        return (False, 0, 0, msg, empty_details) if return_details else (False, 0, 0, msg)
 
     try:
         conn = psycopg2.connect(
@@ -431,6 +444,7 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
 
         inserted_count = 0
         updated_count = 0
+        details = {'inserted': [], 'updated': [], 'skipped_update': []}
 
         for rec in active_records:
             is_upd = (str(rec.get('status_tipe', '')).upper() == 'UPDATE')
@@ -499,6 +513,7 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
                 ))
                 if cur.rowcount > 0:
                     updated_count += 1
+                    details['updated'].append(_build_exec_item(rec, rec_id))
                 else:
                     # Fallback jika target_id belum cocok (misal di tabel percobaan 'dibimagang' tetapi ada di 'dibi2024'):
                     dt_val = rec.get('dt')
@@ -570,10 +585,12 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
                         if cur.rowcount > 0:
                             updated_count += 1
                             matched_fallback = True
+                            details['updated'].append(_build_exec_item(rec, rec_id))
 
                     # ATURAN USER: Jika data update tidak ada di tabel target,
                     # lewati saja, JANGAN disalin dari master dan JANGAN di-insert baru.
                     if not matched_fallback:
+                        details['skipped_update'].append(_build_exec_item(rec, rec_id))
                         print(f"Pemberitahuan: Data UPDATE #{rec.get('no')} tidak ditemukan di tabel '{table}'. Dilewati dan TIDAK dibuat baris baru (Sesuai Aturan).")
             else:
                 # INSERT statement (Khusus BARU)
@@ -636,19 +653,22 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
                     rec.get('modified_by') or 'operator'
                 ))
                 inserted_count += 1
+                details['inserted'].append(_build_exec_item(rec, rec_id))
 
         # Commit all changes in a single transaction
         conn.commit()
         cur.close()
         conn.close()
 
-        return True, updated_count, inserted_count, f"Transaksi UPSERT sukses: {updated_count} kejadian diperbarui dan {inserted_count} kejadian baru ditambahkan ke '{schema}.{table}'."
+        msg = f"Transaksi UPSERT sukses: {updated_count} kejadian diperbarui dan {inserted_count} kejadian baru ditambahkan ke '{schema}.{table}'."
+        return (True, updated_count, inserted_count, msg, details) if return_details else (True, updated_count, inserted_count, msg)
 
     except Exception as e:
         if 'conn' in locals() and conn:
             conn.rollback()
             conn.close()
-        return False, 0, 0, f"Terjadi kesalahan saat UPSERT ke database: {str(e)}"
+        msg = f"Terjadi kesalahan saat UPSERT ke database: {str(e)}"
+        return (False, 0, 0, msg, empty_details) if return_details else (False, 0, 0, msg)
 
 def save_dataframe_to_db(df: pd.DataFrame, host="10.224.18.134", port=5432, dbname="dibi", user="", password="", schema="pdsi_staging", table="dibi2024", if_exists="append"):
     """

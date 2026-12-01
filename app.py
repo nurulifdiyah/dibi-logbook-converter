@@ -2059,7 +2059,7 @@ if records:
                         st.warning("Password database masih kosong. Jika server memerlukan password, silakan lengkapi di sidebar kiri.")
 
                     with st.spinner("Menghubungkan ke PostgreSQL dan mengeksekusi transaksi UPSERT..."):
-                        ok, upd_cnt, ins_cnt, msg = execute_direct_upsert(
+                        ok, upd_cnt, ins_cnt, msg, exec_details = execute_direct_upsert(
                             records=chosen_records,
                             host=db_host,
                             port=int(db_port),
@@ -2067,9 +2067,10 @@ if records:
                             user=db_user,
                             password=db_password,
                             schema=db_schema,
-                            table=db_table
+                            table=db_table,
+                            return_details=True
                         )
-                        st.session_state['db_upsert_result'] = (ok, upd_cnt, ins_cnt, msg)
+                        st.session_state['db_upsert_result'] = (ok, upd_cnt, ins_cnt, msg, exec_details)
                         st.session_state['show_db_confirm_panel'] = False
                         st.session_state['editor_key_idx'] = st.session_state.get('editor_key_idx', 0) + 1
                         st.rerun()
@@ -2079,9 +2080,54 @@ if records:
                     st.rerun()
 
         if st.session_state.get('db_upsert_result'):
-            ok, upd_cnt, ins_cnt, msg = st.session_state['db_upsert_result']
+            res_tuple = st.session_state['db_upsert_result']
+            if len(res_tuple) == 5:
+                ok, upd_cnt, ins_cnt, msg, exec_details = res_tuple
+            else:
+                ok, upd_cnt, ins_cnt, msg = res_tuple
+                exec_details = {'inserted': [], 'updated': [], 'skipped_update': []}
+
             if ok:
-                st.success(f"**Penyimpanan Database Berhasil!**\n\n- **Data Diperbarui (UPDATE):** {upd_cnt} baris (ID database asli dipertahankan)\n- **Data Baru Dimasukkan (INSERT):** {ins_cnt} baris (ID baru dibuat)\n- **Tabel Target:** `{db_schema}.{db_table}`\n\nData telah tersimpan di PostgreSQL dan dapat langsung disegarkan (refresh F5) pada QGIS layer `dibi2024`.")
+                st.success(f"**Penyimpanan Database Berhasil!**\n\n- **Data Baru Dimasukkan (INSERT):** {ins_cnt} baris (ID baru dibuat)\n- **Data Diperbarui (UPDATE):** {upd_cnt} baris (ID database asli dipertahankan)\n- **Tabel Target:** `{db_schema}.{db_table}`\n\nData telah tersimpan di PostgreSQL dan dapat langsung disegarkan (refresh F5) pada QGIS layer `dibi2024`.")
+
+                ins_list = exec_details.get('inserted', [])
+                upd_list = exec_details.get('updated', [])
+                skip_list = exec_details.get('skipped_update', [])
+
+                res_col_ins, res_col_upd = st.columns(2)
+                with res_col_ins:
+                    st.markdown(
+                        f'<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #16a34a; border-radius:6px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">'
+                        f'<span style="font-size:13px; font-weight:700; color:#166534;">Data Berhasil Di-INSERT (Input Baru)</span>'
+                        f'<span style="font-size:11.5px; font-weight:700; background:#dcfce7; color:#166534; padding:2px 8px; border-radius:4px;">{len(ins_list)} baris</span>'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
+                    if ins_list:
+                        df_ins_res = pd.DataFrame(ins_list)[['No', 'Kejadian', 'Kabupaten/Kota', 'Tanggal', 'ID']]
+                        st.dataframe(df_ins_res, use_container_width=True, hide_index=True)
+                    else:
+                        st.caption("Tidak ada data baru yang di-INSERT pada eksekusi ini.")
+
+                with res_col_upd:
+                    st.markdown(
+                        f'<div style="background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:6px; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">'
+                        f'<span style="font-size:13px; font-weight:700; color:#1e3a8a;">Data Berhasil Di-UPDATE (Pembaruan)</span>'
+                        f'<span style="font-size:11.5px; font-weight:700; background:#dbeafe; color:#1e3a8a; padding:2px 8px; border-radius:4px;">{len(upd_list)} baris</span>'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
+                    if upd_list:
+                        df_upd_res = pd.DataFrame(upd_list)[['No', 'Kejadian', 'Kabupaten/Kota', 'Tanggal', 'Keterangan', 'ID']]
+                        st.dataframe(df_upd_res, use_container_width=True, hide_index=True)
+                    else:
+                        st.caption("Tidak ada data yang di-UPDATE pada eksekusi ini.")
+
+                if skip_list:
+                    with st.expander(f"Data UPDATE yang Dilewati ({len(skip_list)} baris — belum ada di tabel {db_table})", expanded=False):
+                        st.caption(f"Baris berstatus UPDATE di bawah ini tidak ditemukan riwayat awalnya di `{db_schema}.{db_table}`, sehingga dilewati sesuai aturan (tidak di-INSERT baru).")
+                        df_skip_res = pd.DataFrame(skip_list)[['No', 'Kejadian', 'Kabupaten/Kota', 'Tanggal', 'Keterangan']]
+                        st.dataframe(df_skip_res, use_container_width=True, hide_index=True)
             else:
                 st.error(msg)
                 st.info("Jika database sedang tidak terjangkau (misal di luar jaringan kantor), silakan gunakan **Ekspor Berkas Script SQL** pada tab sebelah.")
