@@ -669,6 +669,169 @@ st.markdown("""
         padding: 14px 18px;
         margin-top: 14px;
     }
+
+    /* Panduan Impor SQL (Clean Enterprise Layout) */
+    .tut-header {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #1e3a6c;
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .tut-header-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 4px;
+    }
+    .tut-header-sub {
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.5;
+    }
+    .tut-meta-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .tut-pill {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 5px 10px;
+        font-size: 12px;
+        color: #334155;
+    }
+    .tut-pill b {
+        color: #0f172a;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 11.5px;
+    }
+    .tut-intro {
+        font-size: 13.5px;
+        color: #475569;
+        margin: 6px 0 14px 0;
+        line-height: 1.55;
+    }
+    .tut-step-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+    .tut-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+    }
+    .tut-step-num {
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #1e3a6c;
+        font-size: 12px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+    }
+    .tut-step-num.final {
+        background: #fff7ed;
+        border-color: #fdba74;
+        color: #c2410c;
+    }
+    .tut-step-title {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 2px;
+    }
+    .tut-step-desc {
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.55;
+    }
+    .tut-step-desc code, .tut-faq-card code {
+        background: #f1f5f9;
+        color: #0f172a;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 12px;
+        border: 1px solid #e2e8f0;
+    }
+    .tut-step-desc kbd {
+        background: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-bottom-width: 2px;
+        border-radius: 4px;
+        padding: 1px 6px;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .tut-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 8px;
+    }
+    @media (max-width: 768px) {
+        .tut-split { grid-template-columns: 1fr; }
+    }
+    .tut-option-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 10px 12px;
+    }
+    .tut-option-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e3a6c;
+        margin-bottom: 4px;
+    }
+    .tut-faq-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+    }
+    .tut-faq-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 6px;
+    }
+    .tut-badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+    .tut-badge-ins { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .tut-badge-upd { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+    .tut-badge-all { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -985,15 +1148,35 @@ with tab_sample:
     else:
         st.info("Tidak ada file .docx di folder ini.")
 
+def render_tutorial_steps(steps):
+    """Render daftar langkah panduan dengan layout kartu bernomor."""
+    items = []
+    total = len(steps)
+    for idx, (title, desc) in enumerate(steps, 1):
+        num_cls = "tut-step-num final" if idx == total else "tut-step-num"
+        items.append(
+            f'<div class="tut-step">'
+            f'<div class="{num_cls}">{idx:02d}</div>'
+            f'<div><div class="tut-step-title">{title}</div><div class="tut-step-desc">{desc}</div></div>'
+            f'</div>'
+        )
+    st.markdown(f'<div class="tut-step-list">{"".join(items)}</div>', unsafe_allow_html=True)
+
 with tab_tutorial:
-    st.markdown("""
-    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #1e3a6c; border-radius: 6px; padding: 14px 18px; margin-bottom: 16px;">
-        <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Panduan Impor File SQL ke Database PostgreSQL / QGIS</div>
-        <div style="font-size: 13px; color: #475569; line-height: 1.55;">
-            Setelah mengunduh file <code>.sql</code> (hasil <b>SQL INSERT</b> maupun <b>SQL UPDATE</b>), pilih salah satu metode di bawah ini untuk memasukkannya ke database <code>dibi</code> (<code>10.224.18.134:5432</code>).
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(
+        '<div class="tut-header">'
+        '<div>'
+        '<div class="tut-header-title">Panduan Impor File SQL ke Database PostgreSQL / QGIS</div>'
+        '<div class="tut-header-sub">Pilih salah satu metode di bawah setelah mengunduh file <code>.sql</code> (INSERT atau UPDATE) dari aplikasi ini.</div>'
+        '</div>'
+        '<div class="tut-meta-pills">'
+        '<div class="tut-pill">Host <b>10.224.18.134:5432</b></div>'
+        '<div class="tut-pill">Database <b>dibi</b></div>'
+        '<div class="tut-pill">Tabel <b>pdsi_staging.dibi2024</b></div>'
+        '</div>'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
     tut_tab1, tut_tab2, tut_tab3, tut_tab4, tut_tab5 = st.tabs([
         "1. QGIS DB Manager",
@@ -1004,82 +1187,76 @@ with tab_tutorial:
     ])
 
     with tut_tab1:
-        st.markdown("""
-        #### Impor lewat QGIS DB Manager
-        Cocok digunakan jika project QGIS (`input_dibi_magang`) sudah terbuka, karena layer `dibi2024` bisa langsung di-refresh di tempat yang sama.
-
-        1. Buka **QGIS** dan buka project `input_dibi_magang`.
-        2. Di menu bar atas, pilih **Database** > **DB Manager...**.
-        3. Di panel kiri DB Manager, buka **PostGIS** lalu pilih koneksi `tanggap_darurat` (`10.224.18.134`).
-        4. Buka **SQL Window** (ikon kertas dengan kunci pas, atau tekan `F2`).
-        5. Masukkan isi file `.sql`:
-           - **Buka file:** klik ikon **Open File** di toolbar SQL Window, lalu pilih file `.sql` yang sudah diunduh.
-           - **Copy-paste:** buka file `.sql` dengan Notepad, salin seluruh isinya (`Ctrl + A`, `Ctrl + C`), lalu tempel ke SQL Window (`Ctrl + V`).
-        6. Klik **Execute** (atau tekan `F5`) dan pastikan bagian status bawah menampilkan `Query returned successfully`.
-        7. Tutup DB Manager, klik kanan layer `dibi2024` di panel **Layers** > **Open Attribute Table**, lalu tekan **Refresh (`F5`)**.
-        """)
+        st.markdown('<div class="tut-intro">Cocok digunakan jika project QGIS (<code>input_dibi_magang</code>) sudah terbuka, karena layer <code>dibi2024</code> bisa langsung di-refresh di aplikasi yang sama.</div>', unsafe_allow_html=True)
+        render_tutorial_steps([
+            ("Buka project di QGIS", "Jalankan <b>QGIS</b> lalu buka project <code>input_dibi_magang</code>."),
+            ("Masuk ke DB Manager", "Pada menu bar atas, pilih <b>Database</b> &rarr; <b>DB Manager...</b> (atau klik ikon silinder database di toolbar)."),
+            ("Pilih koneksi database", "Di panel kiri DB Manager, buka <b>PostGIS</b> lalu klik koneksi <code>tanggap_darurat</code> (<code>10.224.18.134</code>)."),
+            ("Buka SQL Window", "Klik ikon <b>SQL Window</b> (lembar kertas dengan kunci pas) atau tekan <kbd>F2</kbd>."),
+            (
+                "Masukkan isi file SQL",
+                '<div class="tut-split">'
+                '<div class="tut-option-box"><div class="tut-option-label">Opsi A — Buka File Langsung</div>Klik ikon <b>Open File</b> di toolbar SQL Window, lalu pilih file <code>.sql</code> yang sudah diunduh.</div>'
+                '<div class="tut-option-box"><div class="tut-option-label">Opsi B — Copy-Paste</div>Buka file <code>.sql</code> di Notepad, tekan <kbd>Ctrl</kbd> + <kbd>A</kbd> lalu <kbd>Ctrl</kbd> + <kbd>C</kbd>, kemudian tempel ke SQL Window (<kbd>Ctrl</kbd> + <kbd>V</kbd>).</div>'
+                '</div>'
+            ),
+            ("Jalankan query", "Klik tombol <b>Execute</b> atau tekan <kbd>F5</kbd>, lalu pastikan bagian status bawah menampilkan <code>Query returned successfully</code>."),
+            ("Refresh layer di QGIS", "Tutup DB Manager, klik kanan layer <code>dibi2024</code> di panel <b>Layers</b> &rarr; <b>Open Attribute Table</b>, lalu tekan <kbd>F5</kbd> untuk melihat data terbaru."),
+        ])
 
     with tut_tab2:
-        st.markdown("""
-        #### Impor lewat pgAdmin 4
-        1. Buka **pgAdmin 4**.
-        2. Di panel **Browser** sebelah kiri, buka **Servers** > koneksi PostgreSQL DIBI (**Host:** `10.224.18.134`, **Port:** `5432`, **User:** `<username_anda>`), lalu buka **Databases** > `dibi`.
-        3. Klik kanan database `dibi` > **Query Tool** (atau lewat menu **Tools** > **Query Tool**).
-        4. Klik ikon **Open File** (`Ctrl + O`) dan pilih file `.sql` hasil unduhan.
-        5. Klik **Execute / Refresh** (`F5`).
-        6. Pada tab **Messages** di bagian bawah, pastikan muncul keterangan:
-           ```text
-           Query returned successfully in ... msec.
-           COMMIT
-           ```
-        7. Refresh layer `dibi2024` di QGIS untuk melihat data terbaru.
-        """)
+        st.markdown('<div class="tut-intro">Alternatif menggunakan antarmuka resmi PostgreSQL (pgAdmin 4).</div>', unsafe_allow_html=True)
+        render_tutorial_steps([
+            ("Buka pgAdmin 4", "Jalankan aplikasi <b>pgAdmin 4</b> di komputer Anda."),
+            ("Hubungkan ke database dibi", "Di panel <b>Browser</b> kiri, buka <b>Servers</b> &rarr; server PostgreSQL DIBI (<b>Host:</b> <code>10.224.18.134</code>, <b>Port:</b> <code>5432</code>, <b>User:</b> <code>&lt;username_anda&gt;</code>), lalu buka <b>Databases</b> &rarr; <code>dibi</code>."),
+            ("Buka Query Tool", "Klik kanan pada database <code>dibi</code> &rarr; <b>Query Tool</b> (atau lewat menu <b>Tools</b> &rarr; <b>Query Tool</b>)."),
+            ("Muat dan jalankan file SQL", "Klik ikon <b>Open File</b> (<kbd>Ctrl</kbd> + <kbd>O</kbd>), pilih file <code>.sql</code> hasil unduhan, lalu klik <b>Execute / Refresh</b> (<kbd>F5</kbd>)."),
+            ("Verifikasi dan refresh QGIS", "Pastikan panel <b>Messages</b> di bawah menampilkan <code>Query returned successfully</code> dan <code>COMMIT</code>, lalu refresh layer <code>dibi2024</code> di QGIS."),
+        ])
 
     with tut_tab3:
-        st.markdown("""
-        #### Impor lewat DBeaver / Navicat
-        1. Buka **DBeaver** dan pastikan koneksi ke database `dibi` aktif.
-        2. Buat script baru lewat **SQL Editor** > **New SQL Script** (atau tekan `Ctrl + ]`).
-        3. Buka file `.sql` atau tempel seluruh isinya ke editor.
-        4. Jalankan seluruh script dengan `Alt + X` (Execute SQL Script).
-        5. Pastikan log eksekusi selesai sampai `COMMIT;` tanpa error.
-        """)
+        st.markdown('<div class="tut-intro">Untuk pengguna database client universal seperti DBeaver atau Navicat.</div>', unsafe_allow_html=True)
+        render_tutorial_steps([
+            ("Aktifkan koneksi database", "Buka <b>DBeaver</b> dan pastikan koneksi ke database <code>dibi</code> sudah terhubung."),
+            ("Buka SQL Script baru", "Tekan <kbd>Ctrl</kbd> + <kbd>]</kbd> atau pilih menu <b>SQL Editor</b> &rarr; <b>New SQL Script</b>."),
+            ("Masukkan file SQL", "Buka file <code>.sql</code> atau tempel seluruh isinya ke dalam editor."),
+            ("Eksekusi seluruh script", "Tekan <kbd>Alt</kbd> + <kbd>X</kbd> (Execute SQL Script) dan pastikan log eksekusi selesai sampai <code>COMMIT;</code> tanpa error."),
+        ])
 
     with tut_tab4:
-        st.markdown("""
-        #### Impor lewat Terminal / Command Prompt (`psql`)
-        1. Buka **Command Prompt (CMD)** atau **PowerShell**.
-        2. Pindah ke folder tempat file `.sql` disimpan, misalnya:
-           ```powershell
-           cd "C:\\Users\\...\\Downloads"
-           ```
-        3. Jalankan perintah berikut:
-           ```bash
-           psql -h 10.224.18.134 -p 5432 -U <username_anda> -d dibi -f nama_file_hasil_download.sql
-           ```
-        4. Masukkan password database saat diminta.
-        5. Jika berhasil, terminal akan menampilkan `BEGIN`, daftar `INSERT`/`UPDATE`, dan diakhiri `COMMIT`.
-        """)
+        st.markdown('<div class="tut-intro">Metode cepat langsung dari Command Prompt atau PowerShell tanpa membuka aplikasi GUI.</div>', unsafe_allow_html=True)
+        render_tutorial_steps([
+            ("Buka terminal", "Buka <b>Command Prompt (CMD)</b> atau <b>PowerShell</b>."),
+            ("Pindah ke folder file SQL", "Arahkan direktori ke lokasi file <code>.sql</code> disimpan (misalnya folder <code>Downloads</code>)."),
+            ("Jalankan perintah psql", "Salin perintah di bawah, ganti <code>&lt;username_anda&gt;</code> dan nama file sesuai file yang diunduh, lalu masukkan password saat diminta."),
+            ("Cek konfirmasi transaksi", "Terminal akan menampilkan <code>BEGIN</code>, daftar <code>INSERT</code>/<code>UPDATE</code>, dan ditutup dengan <code>COMMIT</code>."),
+        ])
+        st.code('cd "C:\\Users\\...\\Downloads"\npsql -h 10.224.18.134 -p 5432 -U <username_anda> -d dibi -f nama_file_hasil_download.sql', language="bash")
 
     with tut_tab5:
-        st.markdown("""
-        #### 1. Fungsi `BEGIN;` dan `COMMIT;` pada file SQL
-        Setiap file SQL yang dihasilkan dibungkus dalam satu transaksi:
-        ```sql
-        BEGIN;
-        -- Query INSERT atau UPDATE
-        COMMIT;
-        ```
-        Jika ada satu baris yang gagal (misalnya tipe data tidak sesuai atau koneksi terputus), PostgreSQL otomatis membatalkan seluruh transaksi (`ROLLBACK`) sehingga data tidak masuk sebagian.
-
-        #### 2. Perbedaan tiga tombol download SQL
-        - **Download SQL INSERT:** khusus untuk kejadian baru yang belum ada di database.
-        - **Download SQL UPDATE:** khusus untuk pemutakhiran data kejadian sebelumnya (memperbarui kolom korban, dampak, dan kondisi mutakhir berdasarkan wilayah dan tanggal kejadian).
-        - **Download SQL Lengkap:** gabungan `INSERT` dan `UPDATE` dalam satu file transaksi.
-
-        #### 3. Data belum terlihat di QGIS setelah impor
-        Klik kanan layer `dibi2024` di panel **Layers** > **Update / Refresh** (atau tekan `F5` di Attribute Table). QGIS membaca data langsung dari PostgreSQL, jadi tidak perlu restart aplikasi.
-        """)
+        st.markdown(
+            '<div class="tut-faq-card">'
+            '<div class="tut-faq-title">1. Mengapa file SQL selalu diawali <code>BEGIN;</code> dan diakhiri <code>COMMIT;</code>?</div>'
+            '<div class="tut-step-desc">Seluruh query dibungkus dalam satu transaksi database. Jika ada satu baris yang gagal (misalnya tipe data tidak sesuai atau koneksi terputus di tengah jalan), PostgreSQL otomatis membatalkan seluruh perubahan (<code>ROLLBACK</code>) sehingga data tidak masuk sebagian.</div>'
+            '</div>',
+            unsafe_allow_html=True
+        )
+        st.code("BEGIN;\n-- Query INSERT atau UPDATE\nCOMMIT;", language="sql")
+        st.markdown(
+            '<div class="tut-faq-card">'
+            '<div class="tut-faq-title">2. Perbedaan tiga tombol download SQL</div>'
+            '<div class="tut-step-desc" style="display: flex; flex-direction: column; gap: 6px; margin-top: 6px;">'
+            '<div><span class="tut-badge tut-badge-ins">SQL INSERT</span> Khusus kejadian baru yang belum pernah tercatat di database.</div>'
+            '<div><span class="tut-badge tut-badge-upd">SQL UPDATE</span> Khusus pemutakhiran data kejadian sebelumnya (memperbarui jumlah korban, dampak, dan kondisi mutakhir berdasarkan wilayah dan tanggal kejadian).</div>'
+            '<div><span class="tut-badge tut-badge-all">SQL LENGKAP</span> Gabungan <code>INSERT</code> dan <code>UPDATE</code> sekaligus dalam satu file transaksi.</div>'
+            '</div>'
+            '</div>'
+            '<div class="tut-faq-card">'
+            '<div class="tut-faq-title">3. Data belum muncul di QGIS setelah impor</div>'
+            '<div class="tut-step-desc">Klik kanan layer <code>dibi2024</code> di panel <b>Layers</b> &rarr; <b>Update / Refresh</b> (atau buka Attribute Table lalu tekan <kbd>F5</kbd>). QGIS membaca tabel PostgreSQL secara langsung sehingga tidak perlu restart aplikasi.</div>'
+            '</div>',
+            unsafe_allow_html=True
+        )
 
 # ---------------------------------------------------------
 # State Management
