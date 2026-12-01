@@ -987,136 +987,98 @@ with tab_sample:
 
 with tab_tutorial:
     st.markdown("""
-    <div style="background: linear-gradient(135deg, #0d1e38 0%, #1e3a6c 100%); border: 1px solid rgba(255, 122, 0, 0.4); border-radius: 12px; padding: 20px 24px; color: white; margin-bottom: 20px;">
-        <h3 style="color: #ff9d42; margin: 0 0 6px 0; font-size: 19px;">📚 Panduan Lengkap: Cara Impor File SQL ke Database PostgreSQL / QGIS</h3>
-        <p style="color: #cbd5e1; margin: 0; font-size: 13.5px; line-height: 1.6;">
-            Setelah Anda mengunduh file <code>.sql</code> dari web ini (baik hasil <b>SQL INSERT</b> untuk bencana baru, atau <b>SQL UPDATE</b> untuk pembaruan data), ikuti salah satu langkah mudah di bawah ini untuk mengimpornya ke database <b>dibi (10.224.18.134:5432)</b>.
-        </p>
+    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #1e3a6c; border-radius: 6px; padding: 14px 18px; margin-bottom: 16px;">
+        <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Panduan Impor File SQL ke Database PostgreSQL / QGIS</div>
+        <div style="font-size: 13px; color: #475569; line-height: 1.55;">
+            Setelah mengunduh file <code>.sql</code> (hasil <b>SQL INSERT</b> maupun <b>SQL UPDATE</b>), pilih salah satu metode di bawah ini untuk memasukkannya ke database <code>dibi</code> (<code>10.224.18.134:5432</code>).
+        </div>
     </div>
     """, unsafe_allow_html=True)
 
     tut_tab1, tut_tab2, tut_tab3, tut_tab4, tut_tab5 = st.tabs([
-        "🗺️ Cara 1: QGIS DB Manager (Paling Direkomendasikan)",
-        "🐘 Cara 2: pgAdmin 4",
-        "💻 Cara 3: DBeaver / Navicat",
-        "⌨️ Cara 4: Terminal / CMD (psql)",
-        "💡 Tips Keamanan & FAQ"
+        "1. QGIS DB Manager",
+        "2. pgAdmin 4",
+        "3. DBeaver / Navicat",
+        "4. Terminal (psql)",
+        "5. Catatan & FAQ"
     ])
 
     with tut_tab1:
         st.markdown("""
-        ### 🗺️ Cara Impor Lewat QGIS DB Manager
-        Metode ini adalah yang **paling praktis** karena Anda sedang bekerja langsung di dalam proyek QGIS (`input_dibi_magang`) dan layer `dibi2024` akan langsung tersinkronisasi.
+        #### Impor lewat QGIS DB Manager
+        Cocok digunakan jika project QGIS (`input_dibi_magang`) sudah terbuka, karena layer `dibi2024` bisa langsung di-refresh di tempat yang sama.
 
-        ---
-        #### 📌 Langkah Demi Langkah:
-        1. **Buka QGIS** dan buka project **`input_dibi_magang`**.
-        2. Pada bilah menu atas QGIS, klik menu **Database** ➡️ pilih **DB Manager...** (atau klik ikon silinder database di toolbar).
-        3. Pada jendela DB Manager di sebelah kiri:
-           - Klik tanda panah (expand) **PostGIS**.
-           - Klik koneksi **`tanggap_darurat`** (koneksi PostGIS server `10.224.18.134`).
-        4. Klik tombol **SQL Window** (ikon lembar kertas dengan gambar kunci pas, atau tekan shortcut **`F2`** pada keyboard).
-        5. Masukkan query SQL yang telah di-download:
-           - **Opsi A (Buka File Langsung):** Klik ikon **Open File (folder)** di toolbar SQL Window, lalu pilih file `.sql` yang tadi diunduh.
-           - **Opsi B (Copy-Paste):** Buka file `.sql` di laptop menggunakan Notepad, tekan `Ctrl + A` lalu `Ctrl + C`, kemudian `Ctrl + V` (paste) ke dalam kotak SQL Window di QGIS.
-        6. Klik tombol **Execute (F5)** (ikon Play segitiga hijau).
-        7. Periksa kotak status di bawah: Jika berhasil, akan muncul keterangan **`Query returned successfully`**.
-        8. **Lihat Hasilnya di QGIS:**
-           - Tutup jendela DB Manager.
-           - Pada panel **Layers** QGIS, klik kanan pada layer **`dibi2024`** ➡️ klik **Open Attribute Table**.
-           - Klik tombol **Refresh (F5)** pada tabel atribut.
-           - ✨ **Selesai!** Seluruh baris kejadian bencana baru maupun update langsung tampil rapi dengan kolom-kolom yang terisi lengkap!
+        1. Buka **QGIS** dan buka project `input_dibi_magang`.
+        2. Di menu bar atas, pilih **Database** > **DB Manager...**.
+        3. Di panel kiri DB Manager, buka **PostGIS** lalu pilih koneksi `tanggap_darurat` (`10.224.18.134`).
+        4. Buka **SQL Window** (ikon kertas dengan kunci pas, atau tekan `F2`).
+        5. Masukkan isi file `.sql`:
+           - **Buka file:** klik ikon **Open File** di toolbar SQL Window, lalu pilih file `.sql` yang sudah diunduh.
+           - **Copy-paste:** buka file `.sql` dengan Notepad, salin seluruh isinya (`Ctrl + A`, `Ctrl + C`), lalu tempel ke SQL Window (`Ctrl + V`).
+        6. Klik **Execute** (atau tekan `F5`) dan pastikan bagian status bawah menampilkan `Query returned successfully`.
+        7. Tutup DB Manager, klik kanan layer `dibi2024` di panel **Layers** > **Open Attribute Table**, lalu tekan **Refresh (`F5`)**.
         """)
 
     with tut_tab2:
         st.markdown("""
-        ### 🐘 Cara Impor Lewat pgAdmin 4
-        Gunakan metode ini jika Anda terbiasa mengelola PostgreSQL menggunakan antarmuka resmi pgAdmin.
-
-        ---
-        #### 📌 Langkah Demi Langkah:
-        1. Buka aplikasi **pgAdmin 4** di komputer Anda.
-        2. Pada panel **Browser** di sebelah kiri:
-           - Expand **Servers** ➡️ Hubungkan ke server PostgreSQL DIBI:
-             - **Host:** `10.224.18.134` | **Port:** `5432` | **User:** `<username_anda>`
-           - Expand **Databases** ➡️ Klik pada database **`dibi`**.
-        3. Buka Query Tool:
-           - Klik kanan pada database **`dibi`** ➡️ pilih **Query Tool**, atau klik menu **Tools** ➡️ **Query Tool**.
-        4. Masukkan Script SQL:
-           - Klik ikon folder **Open File** (atau tekan shortcut **`Ctrl + O`**).
-           - Pilih file `.sql` hasil unduhan dari web ini.
-        5. Jalankan Script:
-           - Klik tombol **Execute / Refresh** (ikon Play segitiga) atau tekan tombol **`F5`**.
-        6. Verifikasi Status:
-           - Di panel bawah tab **Messages**, pastikan muncul pesan:
-             ```text
-             Query returned successfully in ... msec.
-             COMMIT
-             ```
-        7. Buka QGIS Anda dan lakukan refresh pada layer `dibi2024` untuk melihat data terbaru.
+        #### Impor lewat pgAdmin 4
+        1. Buka **pgAdmin 4**.
+        2. Di panel **Browser** sebelah kiri, buka **Servers** > koneksi PostgreSQL DIBI (**Host:** `10.224.18.134`, **Port:** `5432`, **User:** `<username_anda>`), lalu buka **Databases** > `dibi`.
+        3. Klik kanan database `dibi` > **Query Tool** (atau lewat menu **Tools** > **Query Tool**).
+        4. Klik ikon **Open File** (`Ctrl + O`) dan pilih file `.sql` hasil unduhan.
+        5. Klik **Execute / Refresh** (`F5`).
+        6. Pada tab **Messages** di bagian bawah, pastikan muncul keterangan:
+           ```text
+           Query returned successfully in ... msec.
+           COMMIT
+           ```
+        7. Refresh layer `dibi2024` di QGIS untuk melihat data terbaru.
         """)
 
     with tut_tab3:
         st.markdown("""
-        ### 💻 Cara Impor Lewat DBeaver / Navicat
-        Jika Anda menggunakan software database manager universal seperti DBeaver atau Navicat:
-
-        ---
-        #### 📌 Langkah Demi Langkah (DBeaver):
+        #### Impor lewat DBeaver / Navicat
         1. Buka **DBeaver** dan pastikan koneksi ke database `dibi` aktif.
-        2. Buka editor query baru: Tekan **`Ctrl + ]`** atau klik menu **SQL Editor** ➡️ **New SQL Script**.
-        3. Buka file `.sql` Anda atau tempel (paste) seluruh isinya ke editor.
-        4. Jalankan script:
-           - Tekan tombol **`Alt + X`** (Execute SQL Script), atau klik ikon Play bertumpuk di sisi kiri toolbar.
-        5. Periksa tab log eksekusi: Script dibungkus dengan transaksi `BEGIN;` dan `COMMIT;` sehingga semua baris berhasil tersimpan utuh.
+        2. Buat script baru lewat **SQL Editor** > **New SQL Script** (atau tekan `Ctrl + ]`).
+        3. Buka file `.sql` atau tempel seluruh isinya ke editor.
+        4. Jalankan seluruh script dengan `Alt + X` (Execute SQL Script).
+        5. Pastikan log eksekusi selesai sampai `COMMIT;` tanpa error.
         """)
 
     with tut_tab4:
         st.markdown("""
-        ### ⌨️ Cara Impor Lewat Terminal / Command Prompt (psql)
-        Metode cepat tanpa membuka aplikasi GUI:
-
-        ---
-        #### 📌 Langkah Demi Langkah:
+        #### Impor lewat Terminal / Command Prompt (`psql`)
         1. Buka **Command Prompt (CMD)** atau **PowerShell**.
-        2. Arahkan direktori (folder) ke tempat Anda menyimpan file `.sql`, contoh:
+        2. Pindah ke folder tempat file `.sql` disimpan, misalnya:
            ```powershell
            cd "C:\\Users\\...\\Downloads"
            ```
-        3. Jalankan perintah `psql` berikut:
+        3. Jalankan perintah berikut:
            ```bash
            psql -h 10.224.18.134 -p 5432 -U <username_anda> -d dibi -f nama_file_hasil_download.sql
            ```
         4. Masukkan password database saat diminta.
-        5. Terminal akan menampilkan konfirmasi `BEGIN`, baris `INSERT 0 1` / `UPDATE 1`, dan ditutup dengan `COMMIT`.
+        5. Jika berhasil, terminal akan menampilkan `BEGIN`, daftar `INSERT`/`UPDATE`, dan diakhiri `COMMIT`.
         """)
 
     with tut_tab5:
         st.markdown("""
-        ### 💡 Tips Keamanan, Transaksi & FAQ
-
-        ---
-        #### 1. Mengapa Ada `BEGIN;` dan `COMMIT;` di Script SQL?
-        Seluruh query yang dihasilkan oleh web ini dibungkus dalam blok **Database Transaction**:
+        #### 1. Fungsi `BEGIN;` dan `COMMIT;` pada file SQL
+        Setiap file SQL yang dihasilkan dibungkus dalam satu transaksi:
         ```sql
         BEGIN;
-        -- Perintah-perintah INSERT atau UPDATE
+        -- Query INSERT atau UPDATE
         COMMIT;
         ```
-        - **Keuntungan:** Jika terjadi kesalahan pada satu baris (misalnya salah tipe data atau jaringan terputus saat eksekusi), PostgreSQL akan secara otomatis membatalkan (**ROLLBACK**) seluruh perubahan.
-        - **Dampaknya:** Database Anda **100% aman dari data yang tersimpan separuh / korup**.
+        Jika ada satu baris yang gagal (misalnya tipe data tidak sesuai atau koneksi terputus), PostgreSQL otomatis membatalkan seluruh transaksi (`ROLLBACK`) sehingga data tidak masuk sebagian.
 
-        ---
-        #### 2. Kapan Harus Menggunakan SQL INSERT vs SQL UPDATE?
-        Web ini menyediakan 3 tombol download terpisah:
-        - 🟢 **Download SQL INSERT (Khusus Baru):** Gunakan ini jika Anda hanya ingin memasukkan kejadian-kejadian bencana baru yang belum pernah diinputkan sebelumnya di database.
-        - 🟠 **Download SQL UPDATE (Khusus Update):** Gunakan ini jika logbook harian berisi laporan perkembangan bencana hari sebelumnya (yang terdeteksi memiliki teks berwarna / kata kunci Update). Query ini akan mengupdate kolom korban, dampak, dan kondisi mutakhir berdasarkan wilayah dan tanggal bencana.
-        - 📦 **Download SQL Lengkap:** Menggabungkan INSERT kejadian baru dan UPDATE kejadian lanjutan sekaligus dalam satu file transaksi.
+        #### 2. Perbedaan tiga tombol download SQL
+        - **Download SQL INSERT:** khusus untuk kejadian baru yang belum ada di database.
+        - **Download SQL UPDATE:** khusus untuk pemutakhiran data kejadian sebelumnya (memperbarui kolom korban, dampak, dan kondisi mutakhir berdasarkan wilayah dan tanggal kejadian).
+        - **Download SQL Lengkap:** gabungan `INSERT` dan `UPDATE` dalam satu file transaksi.
 
-        ---
-        #### 3. Data Tidak Langsung Muncul di QGIS Setelah Impor?
-        - Cukup klik kanan pada layer **`dibi2024`** di panel Layers QGIS ➡️ klik **Update / Refresh** (atau buka Attribute Table lalu tekan **`F5`**).
-        - QGIS membaca tabel PostgreSQL secara dinamis, sehingga setelah di-refresh data baru akan langsung muncul tanpa perlu restart QGIS.
+        #### 3. Data belum terlihat di QGIS setelah impor
+        Klik kanan layer `dibi2024` di panel **Layers** > **Update / Refresh** (atau tekan `F5` di Attribute Table). QGIS membaca data langsung dari PostgreSQL, jadi tidak perlu restart aplikasi.
         """)
 
 # ---------------------------------------------------------
