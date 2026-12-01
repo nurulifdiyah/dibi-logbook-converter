@@ -1,0 +1,1788 @@
+{
+  "dibi2024": {
+    "total_rows": 62986,
+    "columns": [
+      {
+        "name": "index",
+        "type": "bigint",
+        "nullable": "YES"
+      },
+      {
+        "name": "kode_kab_kota",
+        "type": "bigint",
+        "nullable": "YES"
+      },
+      {
+        "name": "kab_kota",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kecamatan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "desa",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kode_bencana",
+        "type": "bigint",
+        "nullable": "YES"
+      },
+      {
+        "name": "jenis_bencana",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "nama_kejadian",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "jumlah_kejadian",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "penyebab",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kronologis",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "deskripsi",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "sumber",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kondisi_mutakhir",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "status_",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "upaya_",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_meninggal_laki",
+        "type": "smallint",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_meninggal_perempuan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_meninggal_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_meninggal_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_meninggal_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_meninggal_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_hilang_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_hilang_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_hilang_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_hilang_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_hilang_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_hilang_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_terluka_sakit_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_terluka_sakit_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_terluka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_terluka_sakit_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_terluka_sakit_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_terluka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_terluka_sakit_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_terluka_sakit_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_terluka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "luka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_menderita_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_menderita_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_menderita_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_menderita_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_menderita_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_menderita_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_mengungsi_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_mengungsi_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_mengungsi_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_mengungsi_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_mengungsi_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_mengungsi_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_trdm",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_rumah",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_pendidikan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_rumah_ibadat",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_fasyankes",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_kantor",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_pasar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "sawah_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_swh",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "lahan_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_lahan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kebun_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_kebun",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "hutan_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_htn",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kolam_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_klm",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_kios_ruko",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_pabrik",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_air_bersih_minum",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_air_bersih",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_listrik_dan_lampu_penerangan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_listrik",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_telekomunikasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_telekomunikasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_irigasi",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_irigasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jalan_m",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_jln",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_jembatan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_transportasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_transportas",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_pengisian_bahan_bakar_umum",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_spbu",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "dana",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "sumber_daya_manusia",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "sarana_dan_prasarana",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "logistik",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "peralatan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "aset_dan_layanan_penanganan_kedaruratan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "total_taksiran_kerugian",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kib",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "tanggal_status",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "tanggal_update",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "dsp_(juta)",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "input_oleh",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp without time zone",
+        "nullable": "NO"
+      },
+      {
+        "name": "link_dokumentasi",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "dt",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "name": "modified_by",
+        "type": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "name": "modified_at",
+        "type": "timestamp without time zone",
+        "nullable": "NO"
+      },
+      {
+        "name": "created_by",
+        "type": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "name": "jml_bencana",
+        "type": "real",
+        "nullable": "YES"
+      },
+      {
+        "name": "jml_bcn_prov",
+        "type": "real",
+        "nullable": "YES"
+      },
+      {
+        "name": "jml_bcn_kabkot",
+        "type": "real",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasum_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasum_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasum_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jam",
+        "type": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "name": "id_jenis_bencana",
+        "type": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "name": "id_gis_dibi",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "is_bencana",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "is_duplicate",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "is_locked",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "desa_checked",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "id_sdi",
+        "type": "character",
+        "nullable": "YES"
+      },
+      {
+        "name": "jumlah_kejadian_prov",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jumlah_bencana_kab",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "assignee",
+        "type": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "name": "desa_diinput",
+        "type": "boolean",
+        "nullable": "YES"
+      },
+      {
+        "name": "only_lvl_kecamatan",
+        "type": "boolean",
+        "nullable": "YES"
+      },
+      {
+        "name": "is_klasifikasi_khusus",
+        "type": "boolean",
+        "nullable": "NO"
+      }
+    ],
+    "sample_recent": [
+      {
+        "kab_kota": "12.13",
+        "kecamatan": "Kec. Huta Bargot \nDs. Binanga\nKec. Panyabungan Utara\nDs. Rumbio",
+        "kode_bencana": "1010",
+        "nama_kejadian": "Banjir",
+        "jumlah_kejadian": "1.0",
+        "kronologis": "● Pada hari Rabu, 28 Oktober 2026, hujan dengan intensitas sedang hingga lebat mulai terjadi pada pukul 18.00 WIB. Kondisi tersebut menyebabkan Sungai Simalagi di Desa Binanga, Kecamatan Huta Bargot, meluap dan mengakibatkan banjir di pemukiman warga dengan ketinggian air sekitar 60 cm.",
+        "sumber": "Kabid KL BPBD Kab. Mandailing Natal Natal\n+62 822-7709-3939\n",
+        "kondisi_mutakhir": "Rabu, 28 Oktober 2026\n● Kondisi saat ini air berangsur surut dan kendaraan roda 2 dan 4 sudah bisa lewat.\n● Tidak ada korban jiwa dalam peristiwa bencana genangan banjir tersebut.\n",
+        "upaya_": "● Tim TRC BPBD Kab. Madina turun ke lokasi berkoordinasi dengan pihak kecamatan dan pemerintahan desa untuk melaksanakan kaji cepat.",
+        "menderita_": "128",
+        "rumah_rusak_ringan": "32",
+        "rumah_ibadat_rusak_ringan": "1",
+        "sumber_daya_manusia": "● BPBD Kab. Mandailing Natal\n● Babinsa\n● Pemerintah Kecamatan\n● Pemerintahan Desa\n● Masyarakat.",
+        "created_at": "2026-10-29 01:40:29.430702",
+        "link_dokumentasi": "https://drive.google.com/drive/folders/1PbWWqgKDBDorh525uecKaGZD21FGSoCeR?usp=drive_link",
+        "dt": "2026-10-28 23:00:00.503000",
+        "id": "c7bec246-5047-460f-a28e-53fac2b6aa21",
+        "modified_by": "magang2",
+        "modified_at": "2026-10-29 01:40:29.430702",
+        "created_by": "magang2",
+        "jml_bencana": "0.0",
+        "jml_bcn_prov": "0.0",
+        "jml_bcn_kabkot": "0.0",
+        "is_bencana": "True",
+        "is_duplicate": "False",
+        "is_locked": "False",
+        "desa_checked": "False",
+        "id_sdi": "12.13",
+        "jumlah_kejadian_prov": "1.0",
+        "jumlah_bencana_kab": "1.0",
+        "desa_diinput": "False",
+        "only_lvl_kecamatan": "False",
+        "is_klasifikasi_khusus": "False"
+      },
+      {
+        "kab_kota": "32.17",
+        "kecamatan": "Kec. Padalarang",
+        "desa": "Ds. Tagogapu",
+        "kode_bencana": "1010",
+        "nama_kejadian": "Banjir",
+        "jumlah_kejadian": "1.0",
+        "kronologis": "● Telah terjadi Banjir di Kec. Padalarang, Kab. Bandung Barat pada Selasa, 27 Oktober 2026. banjir disebabkan jalan yang mengalami pengikisan dan di bawahnya drainase KCIC ambruk sehingga air meresap ke lingkungan warga ",
+        "sumber": "Pusdalops BPBD Kab. Bandung Barat\n+62 877-1661-2121\n",
+        "kondisi_mutakhir": "Rabu, 28 Oktober 2026\n● Banjir sudah surut.",
+        "upaya_": "● BPBD Kab. Bandung Barat berkoordinasi dengan pihak terkait dan melakukan asesmen",
+        "menderita_": "24",
+        "rumah_rusak_ringan": "5",
+        "created_at": "2026-10-29 01:35:31.311724",
+        "dt": "2026-10-27 19:30:00.999000",
+        "id": "b10526c6-b9f9-463b-ae63-ab87d899fd88",
+        "modified_by": "magang2",
+        "modified_at": "2026-10-29 01:35:31.311724",
+        "created_by": "magang2",
+        "jml_bencana": "0.0",
+        "jml_bcn_prov": "0.0",
+        "jml_bcn_kabkot": "0.0",
+        "is_bencana": "False",
+        "is_duplicate": "False",
+        "is_locked": "False",
+        "desa_checked": "False",
+        "id_sdi": "32.17",
+        "jumlah_kejadian_prov": "1.0",
+        "jumlah_bencana_kab": "1.0",
+        "desa_diinput": "False",
+        "only_lvl_kecamatan": "False",
+        "is_klasifikasi_khusus": "False"
+      }
+    ]
+  },
+  "dibi2024_xlsx1": {
+    "total_rows": 0,
+    "columns": [
+      {
+        "name": "index",
+        "type": "bigint",
+        "nullable": "YES"
+      },
+      {
+        "name": "kode_kab_kota",
+        "type": "bigint",
+        "nullable": "YES"
+      },
+      {
+        "name": "kab_kota",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kecamatan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "desa",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kode_bencana",
+        "type": "bigint",
+        "nullable": "YES"
+      },
+      {
+        "name": "jenis_bencana",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "nama_kejadian",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "jumlah_kejadian",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "penyebab",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kronologis",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "deskripsi",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "sumber",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "kondisi_mutakhir",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "status_",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "upaya_",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_meninggal_laki",
+        "type": "smallint",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_meninggal_perempuan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_meninggal_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_meninggal_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_meninggal_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_meninggal_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "meninggal",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_hilang_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_hilang_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_hilang_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_hilang_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_hilang_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_hilang_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "hilang_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_terluka_sakit_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_terluka_sakit_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_terluka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_terluka_sakit_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_terluka_sakit_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_terluka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_terluka_sakit_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_terluka_sakit_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_terluka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "luka_sakit_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_menderita_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_menderita_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_menderita_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_menderita_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_menderita_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_menderita_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "menderita_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_mengungsi_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_mengungsi_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "anak_mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_mengungsi_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_mengungsi_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "dewasa_mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_mengungsi_laki",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_mengungsi_perempuan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "lansia_mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "mengungsi_",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_trdm",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_rumah",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pendidikan_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_pendidikan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "rumah_ibadat_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_rumah_ibadat",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasyankes_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_fasyankes",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kantor_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_kantor",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pasar_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_pasar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "sawah_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_swh",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "lahan_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_lahan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kebun_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_kebun",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "hutan_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_htn",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kolam_hektar",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_klm",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "kios_ruko_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_kios_ruko",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "pabrik_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_pabrik",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_air_bersih_minum",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_air_bersih",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_listrik_dan_lampu_penerangan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_listrik",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_telekomunikasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_telekomunikasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_irigasi",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_irigasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jalan_m",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_jln",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jembatan_terendam",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_jembatan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_transportasi",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_transportas",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "jaringan_pengisian_bahan_bakar_umum",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "taksiran_kerugian_spbu",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "dana",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "sumber_daya_manusia",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "sarana_dan_prasarana",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "logistik",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "peralatan",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "aset_dan_layanan_penanganan_kedaruratan",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "total_taksiran_kerugian",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "kib",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "tanggal_status",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "tanggal_update",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "dsp_(juta)",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "input_oleh",
+        "type": "double precision",
+        "nullable": "YES"
+      },
+      {
+        "name": "created_at",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "link_dokumentasi",
+        "type": "text",
+        "nullable": "YES"
+      },
+      {
+        "name": "dt",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "id",
+        "type": "uuid",
+        "nullable": "NO"
+      },
+      {
+        "name": "modified_by",
+        "type": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "name": "modified_at",
+        "type": "timestamp without time zone",
+        "nullable": "YES"
+      },
+      {
+        "name": "created_by",
+        "type": "character varying",
+        "nullable": "NO"
+      },
+      {
+        "name": "jml_bencana",
+        "type": "real",
+        "nullable": "YES"
+      },
+      {
+        "name": "jml_bcn_prov",
+        "type": "real",
+        "nullable": "YES"
+      },
+      {
+        "name": "jml_bcn_kabkot",
+        "type": "real",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasum_rusak_berat",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasum_rusak_sedang",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "fasum_rusak_ringan",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "jam",
+        "type": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "name": "id_jenis_bencana",
+        "type": "character varying",
+        "nullable": "YES"
+      },
+      {
+        "name": "id_gis_dibi",
+        "type": "integer",
+        "nullable": "YES"
+      },
+      {
+        "name": "is_bencana",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "is_duplicate",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "is_locked",
+        "type": "boolean",
+        "nullable": "NO"
+      },
+      {
+        "name": "desa_checked",
+        "type": "boolean",
+        "nullable": "NO"
+      }
+    ],
+    "sample_recent": []
+  }
+}

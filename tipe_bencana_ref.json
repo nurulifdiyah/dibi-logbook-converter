@@ -1,0 +1,297 @@
+[
+  {
+    "id": 1010,
+    "label": "Banjir",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1011,
+    "label": "Banjir Rob",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1012,
+    "label": "Banjir Bandang",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1013,
+    "label": "Banjir dan Tanah Longsor",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1014,
+    "label": "Banjir Drainase dan Selokan",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1015,
+    "label": "Banjir Waduk",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1016,
+    "label": "Banjir Genangan",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1017,
+    "label": "Tanggul Jebol",
+    "kategori": "Banjir"
+  },
+  {
+    "id": 1020,
+    "label": "Tanah Longsor",
+    "kategori": "Longsor"
+  },
+  {
+    "id": 1022,
+    "label": "Gerakan Tanah",
+    "kategori": "Longsor"
+  },
+  {
+    "id": 1030,
+    "label": "Gelombang Pasang / Abrasi",
+    "kategori": "Gelombang pasang / Abrasi"
+  },
+  {
+    "id": 1031,
+    "label": "Gelombang Pasang ",
+    "kategori": "Gelombang pasang / Abrasi"
+  },
+  {
+    "id": 1032,
+    "label": "Abrasi Pantai",
+    "kategori": "Gelombang pasang / Abrasi"
+  },
+  {
+    "id": 1040,
+    "label": "Cuaca Ekstrem",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1041,
+    "label": "Puting Beliung",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1042,
+    "label": "Angin Kencang",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1043,
+    "label": "Angin Topan",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1044,
+    "label": "Hujan Es",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1045,
+    "label": "Siklon Tropis",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1046,
+    "label": "Suhu Udara Ekstrem",
+    "kategori": "Cuaca ekstrem"
+  },
+  {
+    "id": 1050,
+    "label": "Kekeringan",
+    "kategori": "Kekeringan"
+  },
+  {
+    "id": 1051,
+    "label": "Kekeringan Meteorologis",
+    "kategori": "Kekeringan"
+  },
+  {
+    "id": 1052,
+    "label": "Kekeringan Hidrologis",
+    "kategori": "Kekeringan"
+  },
+  {
+    "id": 1053,
+    "label": "Kekeringan Pertanian",
+    "kategori": "Kekeringan"
+  },
+  {
+    "id": 1060,
+    "label": "Kebakaran Hutan dan Lahan",
+    "kategori": "Kebakaran hutan dan lahan"
+  },
+  {
+    "id": 1061,
+    "label": "Kebakaran Hutan ",
+    "kategori": "Kebakaran hutan dan lahan"
+  },
+  {
+    "id": 1062,
+    "label": "Kebakaran Lahan",
+    "kategori": "Kebakaran hutan dan lahan"
+  },
+  {
+    "id": 1063,
+    "label": "Kebakaran Lahan Gambut ",
+    "kategori": "Kebakaran hutan dan lahan"
+  },
+  {
+    "id": 1070,
+    "label": "Gempabumi",
+    "kategori": "Gempabumi"
+  },
+  {
+    "id": 1071,
+    "label": "Gempabumi Tektonik",
+    "kategori": "Gempabumi"
+  },
+  {
+    "id": 1072,
+    "label": "Gempabumi Vulkanik",
+    "kategori": "Gempabumi"
+  },
+  {
+    "id": 1073,
+    "label": "Gempabumi Reruntuhan",
+    "kategori": "Gempabumi"
+  },
+  {
+    "id": 1078,
+    "label": "Gempa Bumi dan Tsunami",
+    "kategori": "Gempabumi"
+  },
+  {
+    "id": 1080,
+    "label": "Tsunami",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1081,
+    "label": "Tsunami Seismogenik",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1082,
+    "label": "Tsunami Non-Seismik",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1083,
+    "label": "Tsunami Lokal",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1084,
+    "label": "Tsunami Regional",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1085,
+    "label": "Tsunami Jarak Jauh",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1086,
+    "label": "Tsunami Meteorologi",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1087,
+    "label": "Mikrotsunami ",
+    "kategori": "Tsunami"
+  },
+  {
+    "id": 1090,
+    "label": "Erupsi Gunung Api",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 1091,
+    "label": "Awan Panas Guguran (Aliran Piroklastik Guguran) ",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 1092,
+    "label": "Awan Panas (Aliran Piroklastik) ",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 1093,
+    "label": "Banjir Lahar (Lahar)",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 1094,
+    "label": "Hujan Abu Vulkanik",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 1095,
+    "label": "Gas Vulkanik Beracun",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 1096,
+    "label": "Erupsi Gunung Api",
+    "kategori": "Erupsi gunung api"
+  },
+  {
+    "id": 2010,
+    "label": "Epidemi dan Wabah Penyakit",
+    "kategori": "Epidemi - Wabah penyakit"
+  },
+  {
+    "id": 2011,
+    "label": "Wabah Penyakit",
+    "kategori": "Epidemi - Wabah penyakit"
+  },
+  {
+    "id": 2012,
+    "label": "Epidemi ",
+    "kategori": "Epidemi - Wabah penyakit"
+  },
+  {
+    "id": 2020,
+    "label": "Kebakaran Gedung dan Permukiman",
+    "kategori": "Kebakaran permukiman"
+  },
+  {
+    "id": 2030,
+    "label": "Gagal Teknologi",
+    "kategori": "Gagal teknologi"
+  },
+  {
+    "id": 2031,
+    "label": "Kegagalan Industri",
+    "kategori": "Gagal teknologi"
+  },
+  {
+    "id": 2032,
+    "label": "Kecelakaan Industri",
+    "kategori": "Gagal teknologi"
+  },
+  {
+    "id": 3010,
+    "label": "Konflik Sosial",
+    "kategori": "Konflik sosial"
+  },
+  {
+    "id": 3012,
+    "label": "Teror ",
+    "kategori": "Konflik sosial"
+  },
+  {
+    "id": 3013,
+    "label": "Kerusuhan Sosial",
+    "kategori": "Konflik sosial"
+  },
+  {
+    "id": 9999,
+    "label": "Lainnya",
+    "kategori": "Lainnya"
+  }
+]

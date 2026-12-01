@@ -1,0 +1,20 @@
+# Python & environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.streamlit/secrets.toml
+
+# Dokumen data & file referensi lokal
+*.docx
+*.html
+=
+
+# Script debug / testing lokal & launcher Windows
+find_bad_desk.py
+inspect_17.py
+test_*.py
+run_app.bat

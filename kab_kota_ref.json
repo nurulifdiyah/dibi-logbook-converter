@@ -1,0 +1,2572 @@
+[
+  {
+    "id_sdi": "11.01",
+    "id_bps": 1103,
+    "nama": "Aceh Selatan"
+  },
+  {
+    "id_sdi": "11.02",
+    "id_bps": 1104,
+    "nama": "Aceh Tenggara"
+  },
+  {
+    "id_sdi": "11.03",
+    "id_bps": 1105,
+    "nama": "Aceh Timur"
+  },
+  {
+    "id_sdi": "11.04",
+    "id_bps": 1106,
+    "nama": "Aceh Tengah"
+  },
+  {
+    "id_sdi": "11.05",
+    "id_bps": 1107,
+    "nama": "Aceh Barat"
+  },
+  {
+    "id_sdi": "11.06",
+    "id_bps": 1108,
+    "nama": "Aceh Besar"
+  },
+  {
+    "id_sdi": "11.07",
+    "id_bps": 1109,
+    "nama": "Pidie"
+  },
+  {
+    "id_sdi": "11.08",
+    "id_bps": 1111,
+    "nama": "Aceh Utara"
+  },
+  {
+    "id_sdi": "11.09",
+    "id_bps": 1101,
+    "nama": "Simeulue"
+  },
+  {
+    "id_sdi": "11.10",
+    "id_bps": 1102,
+    "nama": "Aceh Singkil"
+  },
+  {
+    "id_sdi": "11.11",
+    "id_bps": 1110,
+    "nama": "Bireuen"
+  },
+  {
+    "id_sdi": "11.12",
+    "id_bps": 1112,
+    "nama": "Aceh Barat Daya"
+  },
+  {
+    "id_sdi": "11.13",
+    "id_bps": 1113,
+    "nama": "Gayo Lues"
+  },
+  {
+    "id_sdi": "11.14",
+    "id_bps": 1116,
+    "nama": "Aceh Jaya"
+  },
+  {
+    "id_sdi": "11.15",
+    "id_bps": 1115,
+    "nama": "Nagan Raya"
+  },
+  {
+    "id_sdi": "11.16",
+    "id_bps": 1114,
+    "nama": "Aceh Tamiang"
+  },
+  {
+    "id_sdi": "11.17",
+    "id_bps": 1117,
+    "nama": "Bener Meriah"
+  },
+  {
+    "id_sdi": "11.18",
+    "id_bps": 1118,
+    "nama": "Pidie Jaya"
+  },
+  {
+    "id_sdi": "11.71",
+    "id_bps": 1171,
+    "nama": "Kota Banda Aceh"
+  },
+  {
+    "id_sdi": "11.72",
+    "id_bps": 1172,
+    "nama": "Kota Sabang"
+  },
+  {
+    "id_sdi": "11.73",
+    "id_bps": 1174,
+    "nama": "Kota Lhokseumawe"
+  },
+  {
+    "id_sdi": "11.74",
+    "id_bps": 1173,
+    "nama": "Kota Langsa"
+  },
+  {
+    "id_sdi": "11.75",
+    "id_bps": 1175,
+    "nama": "Kota Subulussalam"
+  },
+  {
+    "id_sdi": "12.01",
+    "id_bps": 1204,
+    "nama": "Tapanuli Tengah"
+  },
+  {
+    "id_sdi": "12.02",
+    "id_bps": 1205,
+    "nama": "Tapanuli Utara"
+  },
+  {
+    "id_sdi": "12.03",
+    "id_bps": 1203,
+    "nama": "Tapanuli Selatan"
+  },
+  {
+    "id_sdi": "12.04",
+    "id_bps": 1201,
+    "nama": "Nias"
+  },
+  {
+    "id_sdi": "12.05",
+    "id_bps": 1213,
+    "nama": "Langkat"
+  },
+  {
+    "id_sdi": "12.06",
+    "id_bps": 1211,
+    "nama": "Karo"
+  },
+  {
+    "id_sdi": "12.07",
+    "id_bps": 1212,
+    "nama": "Deli Serdang"
+  },
+  {
+    "id_sdi": "12.08",
+    "id_bps": 1209,
+    "nama": "Simalungun"
+  },
+  {
+    "id_sdi": "12.09",
+    "id_bps": 1208,
+    "nama": "Asahan"
+  },
+  {
+    "id_sdi": "12.10",
+    "id_bps": 1207,
+    "nama": "Labuhanbatu"
+  },
+  {
+    "id_sdi": "12.11",
+    "id_bps": 1210,
+    "nama": "Dairi"
+  },
+  {
+    "id_sdi": "12.12",
+    "id_bps": 1206,
+    "nama": "Toba"
+  },
+  {
+    "id_sdi": "12.13",
+    "id_bps": 1202,
+    "nama": "Mandailing Natal"
+  },
+  {
+    "id_sdi": "12.14",
+    "id_bps": 1214,
+    "nama": "Nias Selatan"
+  },
+  {
+    "id_sdi": "12.15",
+    "id_bps": 1216,
+    "nama": "Pakpak Bharat"
+  },
+  {
+    "id_sdi": "12.16",
+    "id_bps": 1215,
+    "nama": "Humbang Hasundutan"
+  },
+  {
+    "id_sdi": "12.17",
+    "id_bps": 1217,
+    "nama": "Samosir"
+  },
+  {
+    "id_sdi": "12.18",
+    "id_bps": 1218,
+    "nama": "Serdang Bedagai"
+  },
+  {
+    "id_sdi": "12.19",
+    "id_bps": 1219,
+    "nama": "Batu Bara"
+  },
+  {
+    "id_sdi": "12.20",
+    "id_bps": 1220,
+    "nama": "Padang Lawas Utara"
+  },
+  {
+    "id_sdi": "12.21",
+    "id_bps": 1221,
+    "nama": "Padang Lawas"
+  },
+  {
+    "id_sdi": "12.22",
+    "id_bps": 1222,
+    "nama": "Labuhanbatu Selatan"
+  },
+  {
+    "id_sdi": "12.23",
+    "id_bps": 1223,
+    "nama": "Labuhanbatu Utara"
+  },
+  {
+    "id_sdi": "12.24",
+    "id_bps": 1224,
+    "nama": "Nias Utara"
+  },
+  {
+    "id_sdi": "12.25",
+    "id_bps": 1225,
+    "nama": "Nias Barat"
+  },
+  {
+    "id_sdi": "12.71",
+    "id_bps": 1275,
+    "nama": "Kota Medan"
+  },
+  {
+    "id_sdi": "12.72",
+    "id_bps": 1273,
+    "nama": "Kota Pematangsiantar"
+  },
+  {
+    "id_sdi": "12.73",
+    "id_bps": 1271,
+    "nama": "Kota Sibolga"
+  },
+  {
+    "id_sdi": "12.74",
+    "id_bps": 1272,
+    "nama": "Kota Tanjung Balai"
+  },
+  {
+    "id_sdi": "12.75",
+    "id_bps": 1276,
+    "nama": "Kota Binjai"
+  },
+  {
+    "id_sdi": "12.76",
+    "id_bps": 1274,
+    "nama": "Kota Tebing Tinggi"
+  },
+  {
+    "id_sdi": "12.77",
+    "id_bps": 1277,
+    "nama": "Kota Padang Sidempuan"
+  },
+  {
+    "id_sdi": "12.78",
+    "id_bps": 1278,
+    "nama": "Kota Gunungsitoli"
+  },
+  {
+    "id_sdi": "13.01",
+    "id_bps": 1302,
+    "nama": "Pesisir Selatan"
+  },
+  {
+    "id_sdi": "13.02",
+    "id_bps": 1303,
+    "nama": "Solok"
+  },
+  {
+    "id_sdi": "13.03",
+    "id_bps": 1304,
+    "nama": "Sijunjung"
+  },
+  {
+    "id_sdi": "13.04",
+    "id_bps": 1305,
+    "nama": "Tanah Datar"
+  },
+  {
+    "id_sdi": "13.05",
+    "id_bps": 1306,
+    "nama": "Padang Pariaman"
+  },
+  {
+    "id_sdi": "13.06",
+    "id_bps": 1307,
+    "nama": "Agam"
+  },
+  {
+    "id_sdi": "13.07",
+    "id_bps": 1308,
+    "nama": "Lima Puluh Kota"
+  },
+  {
+    "id_sdi": "13.08",
+    "id_bps": 1309,
+    "nama": "Pasaman"
+  },
+  {
+    "id_sdi": "13.09",
+    "id_bps": 1301,
+    "nama": "Kepulauan Mentawai"
+  },
+  {
+    "id_sdi": "13.10",
+    "id_bps": 1311,
+    "nama": "Dharmasraya"
+  },
+  {
+    "id_sdi": "13.11",
+    "id_bps": 1310,
+    "nama": "Solok Selatan"
+  },
+  {
+    "id_sdi": "13.12",
+    "id_bps": 1312,
+    "nama": "Pasaman Barat"
+  },
+  {
+    "id_sdi": "13.71",
+    "id_bps": 1371,
+    "nama": "Kota Padang"
+  },
+  {
+    "id_sdi": "13.72",
+    "id_bps": 1372,
+    "nama": "Kota Solok"
+  },
+  {
+    "id_sdi": "13.73",
+    "id_bps": 1373,
+    "nama": "Kota Sawahlunto"
+  },
+  {
+    "id_sdi": "13.74",
+    "id_bps": 1374,
+    "nama": "Kota Padang Panjang"
+  },
+  {
+    "id_sdi": "13.75",
+    "id_bps": 1375,
+    "nama": "Kota Bukittinggi"
+  },
+  {
+    "id_sdi": "13.76",
+    "id_bps": 1376,
+    "nama": "Kota Payakumbuh"
+  },
+  {
+    "id_sdi": "13.77",
+    "id_bps": 1377,
+    "nama": "Kota Pariaman"
+  },
+  {
+    "id_sdi": "14.01",
+    "id_bps": 1406,
+    "nama": "Kampar"
+  },
+  {
+    "id_sdi": "14.02",
+    "id_bps": 1402,
+    "nama": "Indragiri Hulu"
+  },
+  {
+    "id_sdi": "14.03",
+    "id_bps": 1408,
+    "nama": "Bengkalis"
+  },
+  {
+    "id_sdi": "14.04",
+    "id_bps": 1403,
+    "nama": "Indragiri Hilir"
+  },
+  {
+    "id_sdi": "14.05",
+    "id_bps": 1404,
+    "nama": "Pelalawan"
+  },
+  {
+    "id_sdi": "14.06",
+    "id_bps": 1407,
+    "nama": "Rokan Hulu"
+  },
+  {
+    "id_sdi": "14.07",
+    "id_bps": 1409,
+    "nama": "Rokan Hilir"
+  },
+  {
+    "id_sdi": "14.08",
+    "id_bps": 1405,
+    "nama": "Siak"
+  },
+  {
+    "id_sdi": "14.09",
+    "id_bps": 1401,
+    "nama": "Kuantan Singingi"
+  },
+  {
+    "id_sdi": "14.10",
+    "id_bps": 1410,
+    "nama": "Kepulauan Meranti"
+  },
+  {
+    "id_sdi": "14.71",
+    "id_bps": 1471,
+    "nama": "Kota Pekanbaru"
+  },
+  {
+    "id_sdi": "14.72",
+    "id_bps": 1473,
+    "nama": "Kota Dumai"
+  },
+  {
+    "id_sdi": "15.01",
+    "id_bps": 1501,
+    "nama": "Kerinci"
+  },
+  {
+    "id_sdi": "15.02",
+    "id_bps": 1502,
+    "nama": "Merangin"
+  },
+  {
+    "id_sdi": "15.03",
+    "id_bps": 1503,
+    "nama": "Sarolangun"
+  },
+  {
+    "id_sdi": "15.04",
+    "id_bps": 1504,
+    "nama": "Batanghari"
+  },
+  {
+    "id_sdi": "15.05",
+    "id_bps": 1505,
+    "nama": "Muaro Jambi"
+  },
+  {
+    "id_sdi": "15.06",
+    "id_bps": 1507,
+    "nama": "Tanjung Jabung Barat"
+  },
+  {
+    "id_sdi": "15.07",
+    "id_bps": 1506,
+    "nama": "Tanjung Jabung Timur"
+  },
+  {
+    "id_sdi": "15.08",
+    "id_bps": 1509,
+    "nama": "Bungo"
+  },
+  {
+    "id_sdi": "15.09",
+    "id_bps": 1508,
+    "nama": "Tebo"
+  },
+  {
+    "id_sdi": "15.71",
+    "id_bps": 1571,
+    "nama": "Kota Jambi"
+  },
+  {
+    "id_sdi": "15.72",
+    "id_bps": 1572,
+    "nama": "Kota Sungai Penuh"
+  },
+  {
+    "id_sdi": "16.01",
+    "id_bps": 1601,
+    "nama": "Ogan Komering Ulu"
+  },
+  {
+    "id_sdi": "16.02",
+    "id_bps": 1602,
+    "nama": "Ogan Komering Ilir"
+  },
+  {
+    "id_sdi": "16.03",
+    "id_bps": 1603,
+    "nama": "Muara Enim"
+  },
+  {
+    "id_sdi": "16.04",
+    "id_bps": 1604,
+    "nama": "Lahat"
+  },
+  {
+    "id_sdi": "16.05",
+    "id_bps": 1605,
+    "nama": "Musi Rawas"
+  },
+  {
+    "id_sdi": "16.06",
+    "id_bps": 1606,
+    "nama": "Musi Banyuasin"
+  },
+  {
+    "id_sdi": "16.07",
+    "id_bps": 1607,
+    "nama": "Banyuasin"
+  },
+  {
+    "id_sdi": "16.08",
+    "id_bps": 1609,
+    "nama": "Ogan Komering Ulu Timur"
+  },
+  {
+    "id_sdi": "16.09",
+    "id_bps": 1608,
+    "nama": "Ogan Komering Ulu Selatan"
+  },
+  {
+    "id_sdi": "16.10",
+    "id_bps": 1610,
+    "nama": "Ogan Ilir"
+  },
+  {
+    "id_sdi": "16.11",
+    "id_bps": 1611,
+    "nama": "Empat Lawang"
+  },
+  {
+    "id_sdi": "16.12",
+    "id_bps": 1612,
+    "nama": "Penukal Abab Lematang Ilir"
+  },
+  {
+    "id_sdi": "16.13",
+    "id_bps": 1613,
+    "nama": "Musi Rawas Utara"
+  },
+  {
+    "id_sdi": "16.71",
+    "id_bps": 1671,
+    "nama": "Kota Palembang"
+  },
+  {
+    "id_sdi": "16.72",
+    "id_bps": 1673,
+    "nama": "Kota Pagar Alam"
+  },
+  {
+    "id_sdi": "16.73",
+    "id_bps": 1674,
+    "nama": "Kota Lubuk Linggau"
+  },
+  {
+    "id_sdi": "16.74",
+    "id_bps": 1672,
+    "nama": "Kota Prabumulih"
+  },
+  {
+    "id_sdi": "17.01",
+    "id_bps": 1701,
+    "nama": "Bengkulu Selatan"
+  },
+  {
+    "id_sdi": "17.02",
+    "id_bps": 1702,
+    "nama": "Rejang Lebong"
+  },
+  {
+    "id_sdi": "17.03",
+    "id_bps": 1703,
+    "nama": "Bengkulu Utara"
+  },
+  {
+    "id_sdi": "17.04",
+    "id_bps": 1704,
+    "nama": "Kaur"
+  },
+  {
+    "id_sdi": "17.05",
+    "id_bps": 1705,
+    "nama": "Seluma"
+  },
+  {
+    "id_sdi": "17.06",
+    "id_bps": 1706,
+    "nama": "Muko Muko"
+  },
+  {
+    "id_sdi": "17.07",
+    "id_bps": 1707,
+    "nama": "Lebong"
+  },
+  {
+    "id_sdi": "17.08",
+    "id_bps": 1708,
+    "nama": "Kepahiang"
+  },
+  {
+    "id_sdi": "17.09",
+    "id_bps": 1709,
+    "nama": "Bengkulu Tengah"
+  },
+  {
+    "id_sdi": "17.71",
+    "id_bps": 1771,
+    "nama": "Kota Bengkulu"
+  },
+  {
+    "id_sdi": "18.01",
+    "id_bps": 1803,
+    "nama": "Lampung Selatan"
+  },
+  {
+    "id_sdi": "18.02",
+    "id_bps": 1805,
+    "nama": "Lampung Tengah"
+  },
+  {
+    "id_sdi": "18.03",
+    "id_bps": 1806,
+    "nama": "Lampung Utara"
+  },
+  {
+    "id_sdi": "18.04",
+    "id_bps": 1801,
+    "nama": "Lampung Barat"
+  },
+  {
+    "id_sdi": "18.05",
+    "id_bps": 1808,
+    "nama": "Tulang Bawang"
+  },
+  {
+    "id_sdi": "18.06",
+    "id_bps": 1802,
+    "nama": "Tanggamus"
+  },
+  {
+    "id_sdi": "18.07",
+    "id_bps": 1804,
+    "nama": "Lampung Timur"
+  },
+  {
+    "id_sdi": "18.08",
+    "id_bps": 1807,
+    "nama": "Way Kanan"
+  },
+  {
+    "id_sdi": "18.09",
+    "id_bps": 1809,
+    "nama": "Pesawaran"
+  },
+  {
+    "id_sdi": "18.10",
+    "id_bps": 1810,
+    "nama": "Pringsewu"
+  },
+  {
+    "id_sdi": "18.11",
+    "id_bps": 1811,
+    "nama": "Mesuji"
+  },
+  {
+    "id_sdi": "18.12",
+    "id_bps": 1812,
+    "nama": "Tulang Bawang Barat"
+  },
+  {
+    "id_sdi": "18.13",
+    "id_bps": 1813,
+    "nama": "Pesisir Barat"
+  },
+  {
+    "id_sdi": "18.71",
+    "id_bps": 1871,
+    "nama": "Kota Bandar Lampung"
+  },
+  {
+    "id_sdi": "18.72",
+    "id_bps": 1872,
+    "nama": "Kota Metro"
+  },
+  {
+    "id_sdi": "19.01",
+    "id_bps": 1901,
+    "nama": "Bangka"
+  },
+  {
+    "id_sdi": "19.02",
+    "id_bps": 1902,
+    "nama": "Belitung"
+  },
+  {
+    "id_sdi": "19.03",
+    "id_bps": 1905,
+    "nama": "Bangka Selatan"
+  },
+  {
+    "id_sdi": "19.04",
+    "id_bps": 1904,
+    "nama": "Bangka Tengah"
+  },
+  {
+    "id_sdi": "19.05",
+    "id_bps": 1903,
+    "nama": "Bangka Barat"
+  },
+  {
+    "id_sdi": "19.06",
+    "id_bps": 1906,
+    "nama": "Belitung Timur"
+  },
+  {
+    "id_sdi": "19.71",
+    "id_bps": 1971,
+    "nama": "Kota Pangkal Pinang"
+  },
+  {
+    "id_sdi": "21.01",
+    "id_bps": 2102,
+    "nama": "Bintan"
+  },
+  {
+    "id_sdi": "21.02",
+    "id_bps": 2101,
+    "nama": "Karimun"
+  },
+  {
+    "id_sdi": "21.03",
+    "id_bps": 2103,
+    "nama": "Natuna"
+  },
+  {
+    "id_sdi": "21.04",
+    "id_bps": 2104,
+    "nama": "Lingga"
+  },
+  {
+    "id_sdi": "21.05",
+    "id_bps": 2105,
+    "nama": "Kepulauan Anambas"
+  },
+  {
+    "id_sdi": "21.71",
+    "id_bps": 2171,
+    "nama": "Kota Batam"
+  },
+  {
+    "id_sdi": "21.72",
+    "id_bps": 2172,
+    "nama": "Kota Tanjung Pinang"
+  },
+  {
+    "id_sdi": "31.01",
+    "id_bps": 3101,
+    "nama": "Adm. Kep. Seribu"
+  },
+  {
+    "id_sdi": "31.71",
+    "id_bps": 3173,
+    "nama": "Kota Adm. Jakarta Pusat"
+  },
+  {
+    "id_sdi": "31.72",
+    "id_bps": 3175,
+    "nama": "Kota Adm. Jakarta Utara"
+  },
+  {
+    "id_sdi": "31.73",
+    "id_bps": 3174,
+    "nama": "Kota Adm. Jakarta Barat"
+  },
+  {
+    "id_sdi": "31.74",
+    "id_bps": 3171,
+    "nama": "Kota Adm. Jakarta Selatan"
+  },
+  {
+    "id_sdi": "31.75",
+    "id_bps": 3172,
+    "nama": "Kota Adm. Jakarta Timur"
+  },
+  {
+    "id_sdi": "32.01",
+    "id_bps": 3201,
+    "nama": "Bogor"
+  },
+  {
+    "id_sdi": "32.02",
+    "id_bps": 3202,
+    "nama": "Sukabumi"
+  },
+  {
+    "id_sdi": "32.03",
+    "id_bps": 3203,
+    "nama": "Cianjur"
+  },
+  {
+    "id_sdi": "32.04",
+    "id_bps": 3204,
+    "nama": "Bandung"
+  },
+  {
+    "id_sdi": "32.05",
+    "id_bps": 3205,
+    "nama": "Garut"
+  },
+  {
+    "id_sdi": "32.06",
+    "id_bps": 3206,
+    "nama": "Tasikmalaya"
+  },
+  {
+    "id_sdi": "32.07",
+    "id_bps": 3207,
+    "nama": "Ciamis"
+  },
+  {
+    "id_sdi": "32.08",
+    "id_bps": 3208,
+    "nama": "Kuningan"
+  },
+  {
+    "id_sdi": "32.09",
+    "id_bps": 3209,
+    "nama": "Cirebon"
+  },
+  {
+    "id_sdi": "32.10",
+    "id_bps": 3210,
+    "nama": "Majalengka"
+  },
+  {
+    "id_sdi": "32.11",
+    "id_bps": 3211,
+    "nama": "Sumedang"
+  },
+  {
+    "id_sdi": "32.12",
+    "id_bps": 3212,
+    "nama": "Indramayu"
+  },
+  {
+    "id_sdi": "32.13",
+    "id_bps": 3213,
+    "nama": "Subang"
+  },
+  {
+    "id_sdi": "32.14",
+    "id_bps": 3214,
+    "nama": "Purwakarta"
+  },
+  {
+    "id_sdi": "32.15",
+    "id_bps": 3215,
+    "nama": "Karawang"
+  },
+  {
+    "id_sdi": "32.16",
+    "id_bps": 3216,
+    "nama": "Bekasi"
+  },
+  {
+    "id_sdi": "32.17",
+    "id_bps": 3217,
+    "nama": "Bandung Barat"
+  },
+  {
+    "id_sdi": "32.18",
+    "id_bps": 3218,
+    "nama": "Pangandaran"
+  },
+  {
+    "id_sdi": "32.71",
+    "id_bps": 3271,
+    "nama": "Kota Bogor"
+  },
+  {
+    "id_sdi": "32.72",
+    "id_bps": 3272,
+    "nama": "Kota Sukabumi"
+  },
+  {
+    "id_sdi": "32.73",
+    "id_bps": 3273,
+    "nama": "Kota Bandung"
+  },
+  {
+    "id_sdi": "32.74",
+    "id_bps": 3274,
+    "nama": "Kota Cirebon"
+  },
+  {
+    "id_sdi": "32.75",
+    "id_bps": 3275,
+    "nama": "Kota Bekasi"
+  },
+  {
+    "id_sdi": "32.76",
+    "id_bps": 3276,
+    "nama": "Kota Depok"
+  },
+  {
+    "id_sdi": "32.77",
+    "id_bps": 3277,
+    "nama": "Kota Cimahi"
+  },
+  {
+    "id_sdi": "32.78",
+    "id_bps": 3278,
+    "nama": "Kota Tasikmalaya"
+  },
+  {
+    "id_sdi": "32.79",
+    "id_bps": 3279,
+    "nama": "Kota Banjar"
+  },
+  {
+    "id_sdi": "33.01",
+    "id_bps": 3301,
+    "nama": "Cilacap"
+  },
+  {
+    "id_sdi": "33.02",
+    "id_bps": 3302,
+    "nama": "Banyumas"
+  },
+  {
+    "id_sdi": "33.03",
+    "id_bps": 3303,
+    "nama": "Purbalingga"
+  },
+  {
+    "id_sdi": "33.04",
+    "id_bps": 3304,
+    "nama": "Banjarnegara"
+  },
+  {
+    "id_sdi": "33.05",
+    "id_bps": 3305,
+    "nama": "Kebumen"
+  },
+  {
+    "id_sdi": "33.06",
+    "id_bps": 3306,
+    "nama": "Purworejo"
+  },
+  {
+    "id_sdi": "33.07",
+    "id_bps": 3307,
+    "nama": "Wonosobo"
+  },
+  {
+    "id_sdi": "33.08",
+    "id_bps": 3308,
+    "nama": "Magelang"
+  },
+  {
+    "id_sdi": "33.09",
+    "id_bps": 3309,
+    "nama": "Boyolali"
+  },
+  {
+    "id_sdi": "33.10",
+    "id_bps": 3310,
+    "nama": "Klaten"
+  },
+  {
+    "id_sdi": "33.11",
+    "id_bps": 3311,
+    "nama": "Sukoharjo"
+  },
+  {
+    "id_sdi": "33.12",
+    "id_bps": 3312,
+    "nama": "Wonogiri"
+  },
+  {
+    "id_sdi": "33.13",
+    "id_bps": 3313,
+    "nama": "Karanganyar"
+  },
+  {
+    "id_sdi": "33.14",
+    "id_bps": 3314,
+    "nama": "Sragen"
+  },
+  {
+    "id_sdi": "33.15",
+    "id_bps": 3315,
+    "nama": "Grobogan"
+  },
+  {
+    "id_sdi": "33.16",
+    "id_bps": 3316,
+    "nama": "Blora"
+  },
+  {
+    "id_sdi": "33.17",
+    "id_bps": 3317,
+    "nama": "Rembang"
+  },
+  {
+    "id_sdi": "33.18",
+    "id_bps": 3318,
+    "nama": "Pati"
+  },
+  {
+    "id_sdi": "33.19",
+    "id_bps": 3319,
+    "nama": "Kudus"
+  },
+  {
+    "id_sdi": "33.20",
+    "id_bps": 3320,
+    "nama": "Jepara"
+  },
+  {
+    "id_sdi": "33.21",
+    "id_bps": 3321,
+    "nama": "Demak"
+  },
+  {
+    "id_sdi": "33.22",
+    "id_bps": 3322,
+    "nama": "Semarang"
+  },
+  {
+    "id_sdi": "33.23",
+    "id_bps": 3323,
+    "nama": "Temanggung"
+  },
+  {
+    "id_sdi": "33.24",
+    "id_bps": 3324,
+    "nama": "Kendal"
+  },
+  {
+    "id_sdi": "33.25",
+    "id_bps": 3325,
+    "nama": "Batang"
+  },
+  {
+    "id_sdi": "33.26",
+    "id_bps": 3326,
+    "nama": "Pekalongan"
+  },
+  {
+    "id_sdi": "33.27",
+    "id_bps": 3327,
+    "nama": "Pemalang"
+  },
+  {
+    "id_sdi": "33.28",
+    "id_bps": 3328,
+    "nama": "Tegal"
+  },
+  {
+    "id_sdi": "33.29",
+    "id_bps": 3329,
+    "nama": "Brebes"
+  },
+  {
+    "id_sdi": "33.71",
+    "id_bps": 3371,
+    "nama": "Kota Magelang"
+  },
+  {
+    "id_sdi": "33.72",
+    "id_bps": 3372,
+    "nama": "Kota Surakarta"
+  },
+  {
+    "id_sdi": "33.73",
+    "id_bps": 3373,
+    "nama": "Kota Salatiga"
+  },
+  {
+    "id_sdi": "33.74",
+    "id_bps": 3374,
+    "nama": "Kota Semarang"
+  },
+  {
+    "id_sdi": "33.75",
+    "id_bps": 3375,
+    "nama": "Kota Pekalongan"
+  },
+  {
+    "id_sdi": "33.76",
+    "id_bps": 3376,
+    "nama": "Kota Tegal"
+  },
+  {
+    "id_sdi": "34.01",
+    "id_bps": 3401,
+    "nama": "Kulon Progo"
+  },
+  {
+    "id_sdi": "34.02",
+    "id_bps": 3402,
+    "nama": "Bantul"
+  },
+  {
+    "id_sdi": "34.03",
+    "id_bps": 3403,
+    "nama": "Gunungkidul"
+  },
+  {
+    "id_sdi": "34.04",
+    "id_bps": 3404,
+    "nama": "Sleman"
+  },
+  {
+    "id_sdi": "34.71",
+    "id_bps": 3471,
+    "nama": "Kota Yogyakarta"
+  },
+  {
+    "id_sdi": "35.01",
+    "id_bps": 3501,
+    "nama": "Pacitan"
+  },
+  {
+    "id_sdi": "35.02",
+    "id_bps": 3502,
+    "nama": "Ponorogo"
+  },
+  {
+    "id_sdi": "35.03",
+    "id_bps": 3503,
+    "nama": "Trenggalek"
+  },
+  {
+    "id_sdi": "35.04",
+    "id_bps": 3504,
+    "nama": "Tulungagung"
+  },
+  {
+    "id_sdi": "35.05",
+    "id_bps": 3505,
+    "nama": "Blitar"
+  },
+  {
+    "id_sdi": "35.06",
+    "id_bps": 3506,
+    "nama": "Kediri"
+  },
+  {
+    "id_sdi": "35.07",
+    "id_bps": 3507,
+    "nama": "Malang"
+  },
+  {
+    "id_sdi": "35.08",
+    "id_bps": 3508,
+    "nama": "Lumajang"
+  },
+  {
+    "id_sdi": "35.09",
+    "id_bps": 3509,
+    "nama": "Jember"
+  },
+  {
+    "id_sdi": "35.10",
+    "id_bps": 3510,
+    "nama": "Banyuwangi"
+  },
+  {
+    "id_sdi": "35.11",
+    "id_bps": 3511,
+    "nama": "Bondowoso"
+  },
+  {
+    "id_sdi": "35.12",
+    "id_bps": 3512,
+    "nama": "Situbondo"
+  },
+  {
+    "id_sdi": "35.13",
+    "id_bps": 3513,
+    "nama": "Probolinggo"
+  },
+  {
+    "id_sdi": "35.14",
+    "id_bps": 3514,
+    "nama": "Pasuruan"
+  },
+  {
+    "id_sdi": "35.15",
+    "id_bps": 3515,
+    "nama": "Sidoarjo"
+  },
+  {
+    "id_sdi": "35.16",
+    "id_bps": 3516,
+    "nama": "Mojokerto"
+  },
+  {
+    "id_sdi": "35.17",
+    "id_bps": 3517,
+    "nama": "Jombang"
+  },
+  {
+    "id_sdi": "35.18",
+    "id_bps": 3518,
+    "nama": "Nganjuk"
+  },
+  {
+    "id_sdi": "35.19",
+    "id_bps": 3519,
+    "nama": "Madiun"
+  },
+  {
+    "id_sdi": "35.20",
+    "id_bps": 3520,
+    "nama": "Magetan"
+  },
+  {
+    "id_sdi": "35.21",
+    "id_bps": 3521,
+    "nama": "Ngawi"
+  },
+  {
+    "id_sdi": "35.22",
+    "id_bps": 3522,
+    "nama": "Bojonegoro"
+  },
+  {
+    "id_sdi": "35.23",
+    "id_bps": 3523,
+    "nama": "Tuban"
+  },
+  {
+    "id_sdi": "35.24",
+    "id_bps": 3524,
+    "nama": "Lamongan"
+  },
+  {
+    "id_sdi": "35.25",
+    "id_bps": 3525,
+    "nama": "Gresik"
+  },
+  {
+    "id_sdi": "35.26",
+    "id_bps": 3526,
+    "nama": "Bangkalan"
+  },
+  {
+    "id_sdi": "35.27",
+    "id_bps": 3527,
+    "nama": "Sampang"
+  },
+  {
+    "id_sdi": "35.28",
+    "id_bps": 3528,
+    "nama": "Pamekasan"
+  },
+  {
+    "id_sdi": "35.29",
+    "id_bps": 3529,
+    "nama": "Sumenep"
+  },
+  {
+    "id_sdi": "35.71",
+    "id_bps": 3571,
+    "nama": "Kota Kediri"
+  },
+  {
+    "id_sdi": "35.72",
+    "id_bps": 3572,
+    "nama": "Kota Blitar"
+  },
+  {
+    "id_sdi": "35.73",
+    "id_bps": 3573,
+    "nama": "Kota Malang"
+  },
+  {
+    "id_sdi": "35.74",
+    "id_bps": 3574,
+    "nama": "Kota Probolinggo"
+  },
+  {
+    "id_sdi": "35.75",
+    "id_bps": 3575,
+    "nama": "Kota Pasuruan"
+  },
+  {
+    "id_sdi": "35.76",
+    "id_bps": 3576,
+    "nama": "Kota Mojokerto"
+  },
+  {
+    "id_sdi": "35.77",
+    "id_bps": 3577,
+    "nama": "Kota Madiun"
+  },
+  {
+    "id_sdi": "35.78",
+    "id_bps": 3578,
+    "nama": "Kota Surabaya"
+  },
+  {
+    "id_sdi": "35.79",
+    "id_bps": 3579,
+    "nama": "Kota Batu"
+  },
+  {
+    "id_sdi": "36.01",
+    "id_bps": 3601,
+    "nama": "Pandeglang"
+  },
+  {
+    "id_sdi": "36.02",
+    "id_bps": 3602,
+    "nama": "Lebak"
+  },
+  {
+    "id_sdi": "36.03",
+    "id_bps": 3603,
+    "nama": "Tangerang"
+  },
+  {
+    "id_sdi": "36.04",
+    "id_bps": 3604,
+    "nama": "Serang"
+  },
+  {
+    "id_sdi": "36.71",
+    "id_bps": 3671,
+    "nama": "Kota Tangerang"
+  },
+  {
+    "id_sdi": "36.72",
+    "id_bps": 3672,
+    "nama": "Kota Cilegon"
+  },
+  {
+    "id_sdi": "36.73",
+    "id_bps": 3673,
+    "nama": "Kota Serang"
+  },
+  {
+    "id_sdi": "36.74",
+    "id_bps": 3674,
+    "nama": "Kota Tangerang Selatan"
+  },
+  {
+    "id_sdi": "51.01",
+    "id_bps": 5101,
+    "nama": "Jembrana"
+  },
+  {
+    "id_sdi": "51.02",
+    "id_bps": 5102,
+    "nama": "Tabanan"
+  },
+  {
+    "id_sdi": "51.03",
+    "id_bps": 5103,
+    "nama": "Badung"
+  },
+  {
+    "id_sdi": "51.04",
+    "id_bps": 5104,
+    "nama": "Gianyar"
+  },
+  {
+    "id_sdi": "51.05",
+    "id_bps": 5105,
+    "nama": "Klungkung"
+  },
+  {
+    "id_sdi": "51.06",
+    "id_bps": 5106,
+    "nama": "Bangli"
+  },
+  {
+    "id_sdi": "51.07",
+    "id_bps": 5107,
+    "nama": "Karangasem"
+  },
+  {
+    "id_sdi": "51.08",
+    "id_bps": 5108,
+    "nama": "Buleleng"
+  },
+  {
+    "id_sdi": "51.71",
+    "id_bps": 5171,
+    "nama": "Kota Denpasar"
+  },
+  {
+    "id_sdi": "52.01",
+    "id_bps": 5201,
+    "nama": "Lombok Barat"
+  },
+  {
+    "id_sdi": "52.02",
+    "id_bps": 5202,
+    "nama": "Lombok Tengah"
+  },
+  {
+    "id_sdi": "52.03",
+    "id_bps": 5203,
+    "nama": "Lombok Timur"
+  },
+  {
+    "id_sdi": "52.04",
+    "id_bps": 5204,
+    "nama": "Sumbawa"
+  },
+  {
+    "id_sdi": "52.05",
+    "id_bps": 5205,
+    "nama": "Dompu"
+  },
+  {
+    "id_sdi": "52.06",
+    "id_bps": 5206,
+    "nama": "Bima"
+  },
+  {
+    "id_sdi": "52.07",
+    "id_bps": 5207,
+    "nama": "Sumbawa Barat"
+  },
+  {
+    "id_sdi": "52.08",
+    "id_bps": 5208,
+    "nama": "Lombok Utara"
+  },
+  {
+    "id_sdi": "52.71",
+    "id_bps": 5271,
+    "nama": "Kota Mataram"
+  },
+  {
+    "id_sdi": "52.72",
+    "id_bps": 5272,
+    "nama": "Kota Bima"
+  },
+  {
+    "id_sdi": "53.01",
+    "id_bps": 5303,
+    "nama": "Kupang"
+  },
+  {
+    "id_sdi": "53.02",
+    "id_bps": 5304,
+    "nama": "Timor Tengah Selatan"
+  },
+  {
+    "id_sdi": "53.03",
+    "id_bps": 5305,
+    "nama": "Timor Tengah Utara"
+  },
+  {
+    "id_sdi": "53.04",
+    "id_bps": 5306,
+    "nama": "Belu"
+  },
+  {
+    "id_sdi": "53.05",
+    "id_bps": 5307,
+    "nama": "Alor"
+  },
+  {
+    "id_sdi": "53.06",
+    "id_bps": 5309,
+    "nama": "Flores Timur"
+  },
+  {
+    "id_sdi": "53.07",
+    "id_bps": 5310,
+    "nama": "Sikka"
+  },
+  {
+    "id_sdi": "53.08",
+    "id_bps": 5311,
+    "nama": "Ende"
+  },
+  {
+    "id_sdi": "53.09",
+    "id_bps": 5312,
+    "nama": "Ngada"
+  },
+  {
+    "id_sdi": "53.10",
+    "id_bps": 5313,
+    "nama": "Manggarai"
+  },
+  {
+    "id_sdi": "53.11",
+    "id_bps": 5302,
+    "nama": "Sumba Timur"
+  },
+  {
+    "id_sdi": "53.12",
+    "id_bps": 5301,
+    "nama": "Sumba Barat"
+  },
+  {
+    "id_sdi": "53.13",
+    "id_bps": 5308,
+    "nama": "Lembata"
+  },
+  {
+    "id_sdi": "53.14",
+    "id_bps": 5314,
+    "nama": "Rote Ndao"
+  },
+  {
+    "id_sdi": "53.15",
+    "id_bps": 5315,
+    "nama": "Manggarai Barat"
+  },
+  {
+    "id_sdi": "53.16",
+    "id_bps": 5318,
+    "nama": "Nagekeo"
+  },
+  {
+    "id_sdi": "53.17",
+    "id_bps": 5316,
+    "nama": "Sumba Tengah"
+  },
+  {
+    "id_sdi": "53.18",
+    "id_bps": 5317,
+    "nama": "Sumba Barat Daya"
+  },
+  {
+    "id_sdi": "53.19",
+    "id_bps": 5319,
+    "nama": "Manggarai Timur"
+  },
+  {
+    "id_sdi": "53.20",
+    "id_bps": 5320,
+    "nama": "Sabu Raijua"
+  },
+  {
+    "id_sdi": "53.21",
+    "id_bps": 5321,
+    "nama": "Malaka"
+  },
+  {
+    "id_sdi": "53.71",
+    "id_bps": 5371,
+    "nama": "Kota Kupang"
+  },
+  {
+    "id_sdi": "61.01",
+    "id_bps": 6101,
+    "nama": "Sambas"
+  },
+  {
+    "id_sdi": "61.02",
+    "id_bps": 6104,
+    "nama": "Mempawah"
+  },
+  {
+    "id_sdi": "61.03",
+    "id_bps": 6105,
+    "nama": "Sanggau"
+  },
+  {
+    "id_sdi": "61.04",
+    "id_bps": 6106,
+    "nama": "Ketapang"
+  },
+  {
+    "id_sdi": "61.05",
+    "id_bps": 6107,
+    "nama": "Sintang"
+  },
+  {
+    "id_sdi": "61.06",
+    "id_bps": 6108,
+    "nama": "Kapuas Hulu"
+  },
+  {
+    "id_sdi": "61.07",
+    "id_bps": 6102,
+    "nama": "Bengkayang"
+  },
+  {
+    "id_sdi": "61.08",
+    "id_bps": 6103,
+    "nama": "Landak"
+  },
+  {
+    "id_sdi": "61.09",
+    "id_bps": 6109,
+    "nama": "Sekadau"
+  },
+  {
+    "id_sdi": "61.10",
+    "id_bps": 6110,
+    "nama": "Melawi"
+  },
+  {
+    "id_sdi": "61.11",
+    "id_bps": 6111,
+    "nama": "Kayong Utara"
+  },
+  {
+    "id_sdi": "61.12",
+    "id_bps": 6112,
+    "nama": "Kubu Raya"
+  },
+  {
+    "id_sdi": "61.71",
+    "id_bps": 6171,
+    "nama": "Kota Pontianak"
+  },
+  {
+    "id_sdi": "61.72",
+    "id_bps": 6172,
+    "nama": "Kota Singkawang"
+  },
+  {
+    "id_sdi": "62.01",
+    "id_bps": 6201,
+    "nama": "Kotawaringin Barat"
+  },
+  {
+    "id_sdi": "62.02",
+    "id_bps": 6202,
+    "nama": "Kotawaringin Timur"
+  },
+  {
+    "id_sdi": "62.03",
+    "id_bps": 6203,
+    "nama": "Kapuas"
+  },
+  {
+    "id_sdi": "62.04",
+    "id_bps": 6204,
+    "nama": "Barito Selatan"
+  },
+  {
+    "id_sdi": "62.05",
+    "id_bps": 6205,
+    "nama": "Barito Utara"
+  },
+  {
+    "id_sdi": "62.06",
+    "id_bps": 6209,
+    "nama": "Katingan"
+  },
+  {
+    "id_sdi": "62.07",
+    "id_bps": 6208,
+    "nama": "Seruyan"
+  },
+  {
+    "id_sdi": "62.08",
+    "id_bps": 6206,
+    "nama": "Sukamara"
+  },
+  {
+    "id_sdi": "62.09",
+    "id_bps": 6207,
+    "nama": "Lamandau"
+  },
+  {
+    "id_sdi": "62.10",
+    "id_bps": 6211,
+    "nama": "Gunung Mas"
+  },
+  {
+    "id_sdi": "62.11",
+    "id_bps": 6210,
+    "nama": "Pulang Pisau"
+  },
+  {
+    "id_sdi": "62.12",
+    "id_bps": 6213,
+    "nama": "Murung Raya"
+  },
+  {
+    "id_sdi": "62.13",
+    "id_bps": 6212,
+    "nama": "Barito Timur"
+  },
+  {
+    "id_sdi": "62.71",
+    "id_bps": 6271,
+    "nama": "Kota Palangkaraya"
+  },
+  {
+    "id_sdi": "63.01",
+    "id_bps": 6301,
+    "nama": "Tanah Laut"
+  },
+  {
+    "id_sdi": "63.02",
+    "id_bps": 6302,
+    "nama": "Kotabaru"
+  },
+  {
+    "id_sdi": "63.03",
+    "id_bps": 6303,
+    "nama": "Banjar"
+  },
+  {
+    "id_sdi": "63.04",
+    "id_bps": 6304,
+    "nama": "Barito Kuala"
+  },
+  {
+    "id_sdi": "63.05",
+    "id_bps": 6305,
+    "nama": "Tapin"
+  },
+  {
+    "id_sdi": "63.06",
+    "id_bps": 6306,
+    "nama": "Hulu Sungai Selatan"
+  },
+  {
+    "id_sdi": "63.07",
+    "id_bps": 6307,
+    "nama": "Hulu Sungai Tengah"
+  },
+  {
+    "id_sdi": "63.08",
+    "id_bps": 6308,
+    "nama": "Hulu Sungai Utara"
+  },
+  {
+    "id_sdi": "63.09",
+    "id_bps": 6309,
+    "nama": "Tabalong"
+  },
+  {
+    "id_sdi": "63.10",
+    "id_bps": 6310,
+    "nama": "Tanah Bumbu"
+  },
+  {
+    "id_sdi": "63.11",
+    "id_bps": 6311,
+    "nama": "Balangan"
+  },
+  {
+    "id_sdi": "63.71",
+    "id_bps": 6371,
+    "nama": "Kota Banjarmasin"
+  },
+  {
+    "id_sdi": "63.72",
+    "id_bps": 6372,
+    "nama": "Kota Banjarbaru"
+  },
+  {
+    "id_sdi": "64.01",
+    "id_bps": 6401,
+    "nama": "Paser"
+  },
+  {
+    "id_sdi": "64.02",
+    "id_bps": 6403,
+    "nama": "Kutai Kartanegara"
+  },
+  {
+    "id_sdi": "64.03",
+    "id_bps": 6405,
+    "nama": "Berau"
+  },
+  {
+    "id_sdi": "64.07",
+    "id_bps": 6402,
+    "nama": "Kutai Barat"
+  },
+  {
+    "id_sdi": "64.08",
+    "id_bps": 6404,
+    "nama": "Kutai Timur"
+  },
+  {
+    "id_sdi": "64.09",
+    "id_bps": 6409,
+    "nama": "Penajam Paser Utara"
+  },
+  {
+    "id_sdi": "64.11",
+    "id_bps": 6411,
+    "nama": "Mahakam Ulu"
+  },
+  {
+    "id_sdi": "64.71",
+    "id_bps": 6471,
+    "nama": "Kota Balikpapan"
+  },
+  {
+    "id_sdi": "64.72",
+    "id_bps": 6472,
+    "nama": "Kota Samarinda"
+  },
+  {
+    "id_sdi": "64.74",
+    "id_bps": 6474,
+    "nama": "Kota Bontang"
+  },
+  {
+    "id_sdi": "65.01",
+    "id_bps": 6502,
+    "nama": "Bulungan"
+  },
+  {
+    "id_sdi": "65.02",
+    "id_bps": 6501,
+    "nama": "Malinau"
+  },
+  {
+    "id_sdi": "65.03",
+    "id_bps": 6504,
+    "nama": "Nunukan"
+  },
+  {
+    "id_sdi": "65.04",
+    "id_bps": 6503,
+    "nama": "Tana Tidung"
+  },
+  {
+    "id_sdi": "65.71",
+    "id_bps": 6571,
+    "nama": "Kota Tarakan"
+  },
+  {
+    "id_sdi": "71.01",
+    "id_bps": 7101,
+    "nama": "Bolaang Mongondow"
+  },
+  {
+    "id_sdi": "71.02",
+    "id_bps": 7102,
+    "nama": "Minahasa"
+  },
+  {
+    "id_sdi": "71.03",
+    "id_bps": 7103,
+    "nama": "Kepulauan Sangihe"
+  },
+  {
+    "id_sdi": "71.04",
+    "id_bps": 7104,
+    "nama": "Kepulauan Talaud"
+  },
+  {
+    "id_sdi": "71.05",
+    "id_bps": 7105,
+    "nama": "Minahasa Selatan"
+  },
+  {
+    "id_sdi": "71.06",
+    "id_bps": 7106,
+    "nama": "Minahasa Utara"
+  },
+  {
+    "id_sdi": "71.07",
+    "id_bps": 7109,
+    "nama": "Minahasa Tenggara"
+  },
+  {
+    "id_sdi": "71.08",
+    "id_bps": 7107,
+    "nama": "Bolaang Mongondow Utara"
+  },
+  {
+    "id_sdi": "71.09",
+    "id_bps": 7108,
+    "nama": "Kep. Siau Tagulandang Biaro"
+  },
+  {
+    "id_sdi": "71.10",
+    "id_bps": 7111,
+    "nama": "Bolaang Mongondow Timur"
+  },
+  {
+    "id_sdi": "71.11",
+    "id_bps": 7110,
+    "nama": "Bolaang Mongondow Selatan"
+  },
+  {
+    "id_sdi": "71.71",
+    "id_bps": 7171,
+    "nama": "Kota Manado"
+  },
+  {
+    "id_sdi": "71.72",
+    "id_bps": 7172,
+    "nama": "Kota Bitung"
+  },
+  {
+    "id_sdi": "71.73",
+    "id_bps": 7173,
+    "nama": "Kota Tomohon"
+  },
+  {
+    "id_sdi": "71.74",
+    "id_bps": 7174,
+    "nama": "Kota Kotamobagu"
+  },
+  {
+    "id_sdi": "72.01",
+    "id_bps": 7202,
+    "nama": "Banggai"
+  },
+  {
+    "id_sdi": "72.02",
+    "id_bps": 7204,
+    "nama": "Poso"
+  },
+  {
+    "id_sdi": "72.03",
+    "id_bps": 7205,
+    "nama": "Donggala"
+  },
+  {
+    "id_sdi": "72.04",
+    "id_bps": 7206,
+    "nama": "Toli Toli"
+  },
+  {
+    "id_sdi": "72.05",
+    "id_bps": 7207,
+    "nama": "Buol"
+  },
+  {
+    "id_sdi": "72.06",
+    "id_bps": 7203,
+    "nama": "Morowali"
+  },
+  {
+    "id_sdi": "72.07",
+    "id_bps": 7201,
+    "nama": "Banggai Kepulauan"
+  },
+  {
+    "id_sdi": "72.08",
+    "id_bps": 7208,
+    "nama": "Parigi Moutong"
+  },
+  {
+    "id_sdi": "72.09",
+    "id_bps": 7209,
+    "nama": "Tojo Una Una"
+  },
+  {
+    "id_sdi": "72.10",
+    "id_bps": 7210,
+    "nama": "Sigi"
+  },
+  {
+    "id_sdi": "72.11",
+    "id_bps": 7211,
+    "nama": "Banggai Laut"
+  },
+  {
+    "id_sdi": "72.12",
+    "id_bps": 7212,
+    "nama": "Morowali Utara"
+  },
+  {
+    "id_sdi": "72.71",
+    "id_bps": 7271,
+    "nama": "Kota Palu"
+  },
+  {
+    "id_sdi": "73.01",
+    "id_bps": 7301,
+    "nama": "Kepulauan Selayar"
+  },
+  {
+    "id_sdi": "73.02",
+    "id_bps": 7302,
+    "nama": "Bulukumba"
+  },
+  {
+    "id_sdi": "73.03",
+    "id_bps": 7303,
+    "nama": "Bantaeng"
+  },
+  {
+    "id_sdi": "73.04",
+    "id_bps": 7304,
+    "nama": "Jeneponto"
+  },
+  {
+    "id_sdi": "73.05",
+    "id_bps": 7305,
+    "nama": "Takalar"
+  },
+  {
+    "id_sdi": "73.06",
+    "id_bps": 7306,
+    "nama": "Gowa"
+  },
+  {
+    "id_sdi": "73.07",
+    "id_bps": 7307,
+    "nama": "Sinjai"
+  },
+  {
+    "id_sdi": "73.08",
+    "id_bps": 7311,
+    "nama": "Bone"
+  },
+  {
+    "id_sdi": "73.09",
+    "id_bps": 7308,
+    "nama": "Maros"
+  },
+  {
+    "id_sdi": "73.10",
+    "id_bps": 7309,
+    "nama": "Pangkajene Dan Kepulauan"
+  },
+  {
+    "id_sdi": "73.11",
+    "id_bps": 7310,
+    "nama": "Barru"
+  },
+  {
+    "id_sdi": "73.12",
+    "id_bps": 7312,
+    "nama": "Soppeng"
+  },
+  {
+    "id_sdi": "73.13",
+    "id_bps": 7313,
+    "nama": "Wajo"
+  },
+  {
+    "id_sdi": "73.14",
+    "id_bps": 7314,
+    "nama": "Sidenreng Rappang"
+  },
+  {
+    "id_sdi": "73.15",
+    "id_bps": 7315,
+    "nama": "Pinrang"
+  },
+  {
+    "id_sdi": "73.16",
+    "id_bps": 7316,
+    "nama": "Enrekang"
+  },
+  {
+    "id_sdi": "73.17",
+    "id_bps": 7317,
+    "nama": "Luwu"
+  },
+  {
+    "id_sdi": "73.18",
+    "id_bps": 7318,
+    "nama": "Tana Toraja"
+  },
+  {
+    "id_sdi": "73.22",
+    "id_bps": 7322,
+    "nama": "Luwu Utara"
+  },
+  {
+    "id_sdi": "73.24",
+    "id_bps": 7325,
+    "nama": "Luwu Timur"
+  },
+  {
+    "id_sdi": "73.26",
+    "id_bps": 7326,
+    "nama": "Toraja Utara"
+  },
+  {
+    "id_sdi": "73.71",
+    "id_bps": 7371,
+    "nama": "Kota Makassar"
+  },
+  {
+    "id_sdi": "73.72",
+    "id_bps": 7372,
+    "nama": "Kota Parepare"
+  },
+  {
+    "id_sdi": "73.73",
+    "id_bps": 7373,
+    "nama": "Kota Palopo"
+  },
+  {
+    "id_sdi": "74.01",
+    "id_bps": 7404,
+    "nama": "Kolaka"
+  },
+  {
+    "id_sdi": "74.02",
+    "id_bps": 7403,
+    "nama": "Konawe"
+  },
+  {
+    "id_sdi": "74.03",
+    "id_bps": 7402,
+    "nama": "Muna"
+  },
+  {
+    "id_sdi": "74.04",
+    "id_bps": 7401,
+    "nama": "Buton"
+  },
+  {
+    "id_sdi": "74.05",
+    "id_bps": 7405,
+    "nama": "Konawe Selatan"
+  },
+  {
+    "id_sdi": "74.06",
+    "id_bps": 7406,
+    "nama": "Bombana"
+  },
+  {
+    "id_sdi": "74.07",
+    "id_bps": 7407,
+    "nama": "Wakatobi"
+  },
+  {
+    "id_sdi": "74.08",
+    "id_bps": 7408,
+    "nama": "Kolaka Utara"
+  },
+  {
+    "id_sdi": "74.09",
+    "id_bps": 7410,
+    "nama": "Konawe Utara"
+  },
+  {
+    "id_sdi": "74.10",
+    "id_bps": 7409,
+    "nama": "Buton Utara"
+  },
+  {
+    "id_sdi": "74.11",
+    "id_bps": 7411,
+    "nama": "Kolaka Timur"
+  },
+  {
+    "id_sdi": "74.12",
+    "id_bps": 7412,
+    "nama": "Konawe Kepulauan"
+  },
+  {
+    "id_sdi": "74.13",
+    "id_bps": 7413,
+    "nama": "Muna Barat"
+  },
+  {
+    "id_sdi": "74.14",
+    "id_bps": 7414,
+    "nama": "Buton Tengah"
+  },
+  {
+    "id_sdi": "74.15",
+    "id_bps": 7415,
+    "nama": "Buton Selatan"
+  },
+  {
+    "id_sdi": "74.71",
+    "id_bps": 7471,
+    "nama": "Kota Kendari"
+  },
+  {
+    "id_sdi": "74.72",
+    "id_bps": 7472,
+    "nama": "Kota Bau Bau"
+  },
+  {
+    "id_sdi": "75.01",
+    "id_bps": 7502,
+    "nama": "Gorontalo"
+  },
+  {
+    "id_sdi": "75.02",
+    "id_bps": 7501,
+    "nama": "Boalemo"
+  },
+  {
+    "id_sdi": "75.03",
+    "id_bps": 7504,
+    "nama": "Bone Bolango"
+  },
+  {
+    "id_sdi": "75.04",
+    "id_bps": 7503,
+    "nama": "Pohuwato"
+  },
+  {
+    "id_sdi": "75.05",
+    "id_bps": 7505,
+    "nama": "Gorontalo Utara"
+  },
+  {
+    "id_sdi": "75.71",
+    "id_bps": 7571,
+    "nama": "Kota Gorontalo"
+  },
+  {
+    "id_sdi": "76.01",
+    "id_bps": 7605,
+    "nama": "Pasangkayu"
+  },
+  {
+    "id_sdi": "76.02",
+    "id_bps": 7604,
+    "nama": "Mamuju"
+  },
+  {
+    "id_sdi": "76.03",
+    "id_bps": 7603,
+    "nama": "Mamasa"
+  },
+  {
+    "id_sdi": "76.04",
+    "id_bps": 7602,
+    "nama": "Polewali Mandar"
+  },
+  {
+    "id_sdi": "76.05",
+    "id_bps": 7601,
+    "nama": "Majene"
+  },
+  {
+    "id_sdi": "76.06",
+    "id_bps": 7606,
+    "nama": "Mamuju Tengah"
+  },
+  {
+    "id_sdi": "81.01",
+    "id_bps": 8103,
+    "nama": "Maluku Tengah"
+  },
+  {
+    "id_sdi": "81.02",
+    "id_bps": 8102,
+    "nama": "Maluku Tenggara"
+  },
+  {
+    "id_sdi": "81.03",
+    "id_bps": 8101,
+    "nama": "Kepulauan Tanimbar"
+  },
+  {
+    "id_sdi": "81.04",
+    "id_bps": 8104,
+    "nama": "Buru"
+  },
+  {
+    "id_sdi": "81.05",
+    "id_bps": 8107,
+    "nama": "Seram Bagian Timur"
+  },
+  {
+    "id_sdi": "81.06",
+    "id_bps": 8106,
+    "nama": "Seram Bagian Barat"
+  },
+  {
+    "id_sdi": "81.07",
+    "id_bps": 8105,
+    "nama": "Kepulauan Aru"
+  },
+  {
+    "id_sdi": "81.08",
+    "id_bps": 8108,
+    "nama": "Maluku Barat Daya"
+  },
+  {
+    "id_sdi": "81.09",
+    "id_bps": 8109,
+    "nama": "Buru Selatan"
+  },
+  {
+    "id_sdi": "81.71",
+    "id_bps": 8171,
+    "nama": "Kota Ambon"
+  },
+  {
+    "id_sdi": "81.72",
+    "id_bps": 8172,
+    "nama": "Kota Tual"
+  },
+  {
+    "id_sdi": "82.01",
+    "id_bps": 8201,
+    "nama": "Halmahera Barat"
+  },
+  {
+    "id_sdi": "82.02",
+    "id_bps": 8202,
+    "nama": "Halmahera Tengah"
+  },
+  {
+    "id_sdi": "82.03",
+    "id_bps": 8205,
+    "nama": "Halmahera Utara"
+  },
+  {
+    "id_sdi": "82.04",
+    "id_bps": 8204,
+    "nama": "Halmahera Selatan"
+  },
+  {
+    "id_sdi": "82.05",
+    "id_bps": 8203,
+    "nama": "Kepulauan Sula"
+  },
+  {
+    "id_sdi": "82.06",
+    "id_bps": 8206,
+    "nama": "Halmahera Timur"
+  },
+  {
+    "id_sdi": "82.07",
+    "id_bps": 8207,
+    "nama": "Pulau Morotai"
+  },
+  {
+    "id_sdi": "82.08",
+    "id_bps": 8208,
+    "nama": "Pulau Taliabu"
+  },
+  {
+    "id_sdi": "82.71",
+    "id_bps": 8271,
+    "nama": "Kota Ternate"
+  },
+  {
+    "id_sdi": "82.72",
+    "id_bps": 8272,
+    "nama": "Kota Tidore Kepulauan"
+  },
+  {
+    "id_sdi": "91.03",
+    "id_bps": 9403,
+    "nama": "Jayapura"
+  },
+  {
+    "id_sdi": "91.05",
+    "id_bps": 9408,
+    "nama": "Kepulauan Yapen"
+  },
+  {
+    "id_sdi": "91.06",
+    "id_bps": 9409,
+    "nama": "Biak Numfor"
+  },
+  {
+    "id_sdi": "91.10",
+    "id_bps": 9419,
+    "nama": "Sarmi"
+  },
+  {
+    "id_sdi": "91.11",
+    "id_bps": 9420,
+    "nama": "Keerom"
+  },
+  {
+    "id_sdi": "91.15",
+    "id_bps": 9426,
+    "nama": "Waropen"
+  },
+  {
+    "id_sdi": "91.19",
+    "id_bps": 9427,
+    "nama": "Supiori"
+  },
+  {
+    "id_sdi": "91.20",
+    "id_bps": 9428,
+    "nama": "Mamberamo Raya"
+  },
+  {
+    "id_sdi": "91.71",
+    "id_bps": 9471,
+    "nama": "Kota Jayapura"
+  },
+  {
+    "id_sdi": "92.02",
+    "id_bps": 9105,
+    "nama": "Manokwari"
+  },
+  {
+    "id_sdi": "92.03",
+    "id_bps": 9101,
+    "nama": "Fak Fak"
+  },
+  {
+    "id_sdi": "92.06",
+    "id_bps": 9104,
+    "nama": "Teluk Bintuni"
+  },
+  {
+    "id_sdi": "92.07",
+    "id_bps": 9103,
+    "nama": "Teluk Wondama"
+  },
+  {
+    "id_sdi": "92.08",
+    "id_bps": 9102,
+    "nama": "Kaimana"
+  },
+  {
+    "id_sdi": "92.11",
+    "id_bps": 9111,
+    "nama": "Manokwari Selatan"
+  },
+  {
+    "id_sdi": "92.12",
+    "id_bps": 9112,
+    "nama": "Pegunungan Arfak"
+  },
+  {
+    "id_sdi": "93.01",
+    "id_bps": 9401,
+    "nama": "Merauke"
+  },
+  {
+    "id_sdi": "93.02",
+    "id_bps": 9413,
+    "nama": "Boven Digoel"
+  },
+  {
+    "id_sdi": "93.03",
+    "id_bps": 9414,
+    "nama": "Mappi"
+  },
+  {
+    "id_sdi": "93.04",
+    "id_bps": 9415,
+    "nama": "Asmat"
+  },
+  {
+    "id_sdi": "94.01",
+    "id_bps": 9404,
+    "nama": "Nabire"
+  },
+  {
+    "id_sdi": "94.02",
+    "id_bps": 9411,
+    "nama": "Puncak Jaya"
+  },
+  {
+    "id_sdi": "94.03",
+    "id_bps": 9410,
+    "nama": "Paniai"
+  },
+  {
+    "id_sdi": "94.04",
+    "id_bps": 9412,
+    "nama": "Mimika"
+  },
+  {
+    "id_sdi": "94.05",
+    "id_bps": 9433,
+    "nama": "Puncak"
+  },
+  {
+    "id_sdi": "94.06",
+    "id_bps": 9434,
+    "nama": "Dogiyai"
+  },
+  {
+    "id_sdi": "94.07",
+    "id_bps": 9435,
+    "nama": "Intan Jaya"
+  },
+  {
+    "id_sdi": "94.08",
+    "id_bps": 9436,
+    "nama": "Deiyai"
+  },
+  {
+    "id_sdi": "95.01",
+    "id_bps": 9402,
+    "nama": "Jayawijaya"
+  },
+  {
+    "id_sdi": "95.02",
+    "id_bps": 9417,
+    "nama": "Pegunungan Bintang"
+  },
+  {
+    "id_sdi": "95.03",
+    "id_bps": 9416,
+    "nama": "Yahukimo"
+  },
+  {
+    "id_sdi": "95.04",
+    "id_bps": 9418,
+    "nama": "Tolikara"
+  },
+  {
+    "id_sdi": "95.05",
+    "id_bps": 9431,
+    "nama": "Mamberamo Tengah"
+  },
+  {
+    "id_sdi": "95.06",
+    "id_bps": 9432,
+    "nama": "Yalimo"
+  },
+  {
+    "id_sdi": "95.07",
+    "id_bps": 9430,
+    "nama": "Lanny Jaya"
+  },
+  {
+    "id_sdi": "95.08",
+    "id_bps": 9429,
+    "nama": "Nduga"
+  },
+  {
+    "id_sdi": "96.01",
+    "id_bps": 9107,
+    "nama": "Sorong"
+  },
+  {
+    "id_sdi": "96.02",
+    "id_bps": 9106,
+    "nama": "Sorong Selatan"
+  },
+  {
+    "id_sdi": "96.03",
+    "id_bps": 9108,
+    "nama": "Raja Ampat"
+  },
+  {
+    "id_sdi": "96.04",
+    "id_bps": 9109,
+    "nama": "Tambrauw"
+  },
+  {
+    "id_sdi": "96.05",
+    "id_bps": 9110,
+    "nama": "Maybrat"
+  },
+  {
+    "id_sdi": "96.71",
+    "id_bps": 9171,
+    "nama": "Kota Sorong"
+  }
+]
