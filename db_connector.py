@@ -404,19 +404,6 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
             rec['modified_by'] = current_operator
             if not rec.get('id'):
                 rec['id'] = str(uuid.uuid4())
-            else:
-                rec['status_tipe'] = 'BARU'
-                rec['is_update'] = False
-                rec['db_exists'] = False
-                if not rec.get('detection_reason'):
-                    rec['detection_reason'] = "INPUT BARU (INSERT): Laporan kejadian bencana baru di logbook"
-                if not rec.get('diff_summary'):
-                    rec['diff_summary'] = "Data Baru (Siap INSERT)"
-
-            rec['created_by'] = current_operator
-            rec['modified_by'] = current_operator
-            if not rec.get('id'):
-                rec['id'] = str(uuid.uuid4())
 
     return records
 
