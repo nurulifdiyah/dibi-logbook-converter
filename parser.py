@@ -958,14 +958,14 @@ def parse_record_cells(cells, default_operator="", doc_date=None):
         status_tipe = "BARU"
         rec['status_tipe'] = "BARU"
         rec['is_update'] = False
-        rec['detection_reason'] = "🟢 INPUT BARU (INSERT): Tidak ada keterangan update/rekap di logbook"
+        rec['detection_reason'] = "INPUT BARU (INSERT): Tidak ada keterangan update/rekap di logbook"
         rec['diff_summary'] = "Data Laporan Baru (Siap INSERT)"
     else:
         # Ada indikasi kata update atau teks berwarna: tandai UPDATE agar divalidasi ke database
         status_tipe = "UPDATE"
         rec['status_tipe'] = "UPDATE"
         rec['is_update'] = True
-        rec['detection_reason'] = f"🟠 UPDATE: Terindikasi Pembaruan Data di Logbook ({update_note or 'Teks Berwarna'})"
+        rec['detection_reason'] = f"UPDATE: Terindikasi Pembaruan Data di Logbook ({update_note or 'Teks Berwarna'})"
         rec['diff_summary'] = f"Pembaruan Data ({update_note or 'Teks Berwarna'})"
         
     waktu_lower = waktu_raw.lower()

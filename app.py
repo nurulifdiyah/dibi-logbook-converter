@@ -153,25 +153,25 @@ def get_magang_permission_tag(r, is_admin_mode=False):
     is_wk = is_way_kambas_disaster(r)
 
     if is_before_may:
-        return "🔴 Dilewati (< Mei 2026)"
+        return "Dilewati (< Mei 2026)"
     elif is_kh_besar:
-        return "🔴 Dilewati (Karhutla Besar)"
+        return "Dilewati (Karhutla Besar)"
     elif is_gempa_ntt:
-        return "🔴 Dilewati (Gempa NTT)"
+        return "Dilewati (Gempa NTT)"
     elif is_wk:
-        return "🟡 Konfirmasi Staf (Way Kambas / Konservasi)"
+        return "Konfirmasi Staf (Way Kambas / Konservasi)"
     else:
         if st_type == 'UPDATE':
-            return "🟢 Boleh Update"
+            return "Boleh Update"
         else:
-            return "🟢 Boleh Input (Baru)"
+            return "Boleh Input (Baru)"
 
 # ---------------------------------------------------------
 # Page Configuration
 # ---------------------------------------------------------
 st.set_page_config(
     page_title="DIBI BNPB - Logbook to Database & SQL",
-    page_icon="logo_bnpb.png" if os.path.exists("logo_bnpb.png") else "🛡️",
+    page_icon="logo_bnpb.png" if os.path.exists("logo_bnpb.png") else None,
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -181,26 +181,26 @@ st.set_page_config(
 # ---------------------------------------------------------
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
     html, body, [class*="css"] {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        color: #0f172a;
+        font-family: 'IBM Plex Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #1e293b;
     }
 
     /* Header Navbar Resmi Instansi */
     .bnpb-navbar {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-bottom: 3px solid #ea580c;
-        border-radius: 8px;
-        padding: 16px 24px;
+        border: 1px solid #d5dce4;
+        border-bottom: 2px solid #1b365d;
+        border-radius: 6px;
+        padding: 15px 22px;
         margin-bottom: 18px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
 
     .bnpb-navbar-left {
@@ -223,20 +223,20 @@ st.markdown("""
 
     .bnpb-agency-label {
         font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1.2px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
         text-transform: uppercase;
-        color: #c2410c;
+        color: #b45309;
         margin-bottom: 2px;
     }
 
     .bnpb-main-title {
-        font-size: 20px;
-        font-weight: 800;
-        color: #0f172a;
+        font-size: 19px;
+        font-weight: 700;
+        color: #111827;
         margin: 0;
         line-height: 1.25;
-        letter-spacing: -0.3px;
+        letter-spacing: -0.2px;
     }
 
     .bnpb-sub-title {
@@ -292,12 +292,12 @@ st.markdown("""
     /* Sidebar Kartu Profil Operator */
     .bnpb-operator-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-left: 4px solid #ea580c;
-        border-radius: 8px;
+        border: 1px solid #d5dce4;
+        border-left: 3px solid #1b365d;
+        border-radius: 6px;
         padding: 14px 16px;
         margin-bottom: 16px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
 
     .bnpb-operator-header {
@@ -332,17 +332,16 @@ st.markdown("""
     /* Streamlit Metrics Styling (Bebas Truncation / Tidak Terpotong) */
     [data-testid="stMetric"] {
         background: #ffffff;
-        border-radius: 8px;
+        border-radius: 6px;
         padding: 12px 18px;
-        border: 1px solid #e2e8f0;
-        border-top: 3px solid #ea580c;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        border: 1px solid #d5dce4;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         min-width: 0;
     }
 
     [data-testid="stMetricLabel"] {
-        font-size: 12.5px !important;
-        font-weight: 700 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
         color: #475569 !important;
         white-space: normal !important;
         word-break: normal !important;
@@ -356,17 +355,17 @@ st.markdown("""
     }
 
     [data-testid="stMetricValue"] {
-        font-size: 21px !important;
-        font-weight: 800 !important;
-        color: #0f172a !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        color: #111827 !important;
         white-space: normal !important;
         overflow: visible !important;
     }
 
     /* Buttons Solid Flat */
     button[kind="primary"] {
-        background: #ea580c !important;
-        border: 1px solid #c2410c !important;
+        background: #1b365d !important;
+        border: 1px solid #142847 !important;
         color: #ffffff !important;
         font-weight: 600 !important;
         border-radius: 6px !important;
@@ -375,8 +374,8 @@ st.markdown("""
     }
 
     button[kind="primary"]:hover {
-        background: #c2410c !important;
-        border-color: #9a3412 !important;
+        background: #142847 !important;
+        border-color: #0f1e36 !important;
     }
 
     button[kind="secondary"] {
@@ -626,28 +625,28 @@ st.markdown("""
 
     .bnpb-feature-card {
         background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-top: 3px solid #ea580c;
-        border-radius: 8px;
+        border: 1px solid #d5dce4;
+        border-top: 2px solid #1b365d;
+        border-radius: 6px;
         padding: 16px 18px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
         display: flex;
         flex-direction: column;
     }
 
     .bnpb-feature-num {
         font-size: 11px;
-        font-weight: 800;
-        color: #ea580c;
+        font-weight: 700;
+        color: #1b365d;
         text-transform: uppercase;
         margin-bottom: 4px;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.4px;
     }
 
     .bnpb-feature-title {
         font-size: 14px;
         font-weight: 700;
-        color: #0f172a;
+        color: #111827;
         margin-bottom: 6px;
     }
 
@@ -662,9 +661,9 @@ st.markdown("""
         display: flex;
         align-items: center;
         gap: 14px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-left: 4px solid #ea580c;
+        background: #f8f9fb;
+        border: 1px solid #d5dce4;
+        border-left: 3px solid #1b365d;
         border-radius: 6px;
         padding: 14px 18px;
         margin-top: 14px;
@@ -1006,7 +1005,7 @@ with st.sidebar:
     st.divider()
     st.markdown(f"""
         <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px;">
-            <b style="color: #0f172a; font-size: 13px;">🏷️ Aturan Audit Trail Operator:</b>
+            <b style="color: #0f172a; font-size: 13px;">Aturan Audit Trail Operator:</b>
             <div style="font-size: 12px; color: #475569; margin-top: 5px; line-height: 1.5;">
                 • <b>created_by</b>: Penginput pertama kali ke database (data baru = <code>{current_operator or 'operator'}</code>; data update = mempertahankan pembuat awal di DB).<br/>
                 • <b>modified_by</b>: Operator yang melakukan update saat ini (<code>{current_operator or 'operator'}</code>).<br/>
@@ -1022,7 +1021,7 @@ with st.sidebar:
 st.markdown("""
 <div style="background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px;">
     <div class="pipeline-step-badge">TAHAP 1 & 2</div>
-    <h3 style="margin: 8px 0 4px 0; color: #0f172a;">📁 Input Dokumen Logbook & Ekstraksi Data</h3>
+    <h3 style="margin: 8px 0 4px 0; color: #0f172a;">Input Dokumen Logbook & Ekstraksi Data</h3>
     <p style="font-size: 13.5px; color: #64748b; margin: 0;">
         Ekstraksi otomatis logbook harian bencana BNPB secara instan, presisi, dan offline. Data narasi, wilayah, dampak, dan status pembaruan dibaca secara terstruktur.
     </p>
@@ -1122,7 +1121,7 @@ with tab_sample:
 
             progress_bar.progress(60)
             if recs:
-                status_text.text("🔍 Membandingkan data dengan database (Pencocokan ID & Status)...")
+                status_text.text("Membandingkan data dengan database (Pencocokan ID & Status)...")
                 recs = check_and_match_database(
                     recs,
                     host=db_host,
@@ -1139,7 +1138,7 @@ with tab_sample:
                     r['pilih'] = is_default_dibi_disaster(r, is_admin_mode=is_admin_mode)
 
             progress_bar.progress(100)
-            status_text.text("✅ Ekstraksi Dokumen Selesai!")
+            status_text.text("Ekstraksi Dokumen Selesai")
             st.session_state['parsed_records'] = recs
             st.session_state['source_filename'] = os.path.splitext(selected_file)[0]
             st.session_state['show_db_confirm_panel'] = False
@@ -1309,16 +1308,16 @@ if records:
     matched_db = sum(1 for r in records if r.get('db_exists', False))
 
     st.markdown(textwrap.dedent(f"""
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #ea580c; padding: 12px 18px; border-radius: 6px; margin: 14px 0 10px 0; display: flex; align-items: center; justify-content: space-between;">
+        <div style="background: #ffffff; border: 1px solid #d5dce4; border-left: 3px solid #1b365d; padding: 12px 18px; border-radius: 6px; margin: 14px 0 10px 0; display: flex; align-items: center; justify-content: space-between;">
             <div>
-                <div style="font-size: 15px; font-weight: 700; color: #0f172a;">
+                <div style="font-size: 15px; font-weight: 700; color: #111827;">
                     Dataframe Hasil Ekstraksi & Pemetaan: {total_records} Kejadian Bencana
                 </div>
                 <div style="font-size: 12.5px; color: #475569; margin-top: 2px;">
                     Teridentifikasi <b>{total_baru} Laporan Baru (INSERT)</b> dan <b>{total_update} Pembaruan Data (UPDATE)</b> | Ambang Batas: <b>{total_bencana} Memenuhi Bencana (Perka 7/2023)</b>, <b>{total_non_bencana} Di Bawah Ambang</b>.
                 </div>
             </div>
-            <div style="font-size: 11px; font-weight: 700; background: #ffedd5; color: #c2410c; padding: 4px 12px; border-radius: 4px; white-space: nowrap;">
+            <div style="font-size: 11px; font-weight: 700; background: #eef2f7; color: #1b365d; border: 1px solid #cbd5e1; padding: 4px 12px; border-radius: 4px; white-space: nowrap;">
                 DATA SIAP DIPROSES
             </div>
         </div>
@@ -1338,30 +1337,30 @@ if records:
 
     # Panel Matriks Pemetaan Status (Jelas, Transparan & Konsisten)
     matrix_html = f"""
-    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 18px; margin: 12px 0 16px 0;">
+    <div style="background: #ffffff; border: 1px solid #d5dce4; border-radius: 6px; padding: 14px 18px; margin: 12px 0 16px 0;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <span style="font-size: 13.5px; font-weight: 700; color: #0f172a;">📊 Matriks Pemetaan Status Kejadian Bencana</span>
+            <span style="font-size: 13.5px; font-weight: 700; color: #111827;">Matriks Pemetaan Status Kejadian Bencana</span>
             <span style="font-size: 11px; font-weight: 700; background: #f1f5f9; color: #475569; padding: 3px 8px; border-radius: 4px;">STANDAR AUDIT PUSDATIN</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
             <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 10px 14px;">
-                <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase;">🟢 Boleh Input (Baru)</div>
-                <div style="font-size: 18px; font-weight: 800; color: #15803d; margin: 2px 0;">{siap_baru} Kejadian</div>
+                <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width:8px; height:8px; border-radius:2px; background:#16a34a; display:inline-block;"></span>Boleh Input (Baru)</div>
+                <div style="font-size: 18px; font-weight: 700; color: #15803d; margin: 2px 0;">{siap_baru} Kejadian</div>
                 <div style="font-size: 11.5px; color: #166534;">Bencana baru (&ge; Mei 2026) siap di-INSERT ke DB</div>
             </div>
             <div style="background: #fff7ed; border: 1px solid #fed7aa; border-radius: 6px; padding: 10px 14px;">
-                <div style="font-size: 11px; font-weight: 700; color: #9a3412; text-transform: uppercase;">🟠 Boleh Update (Pembaruan)</div>
-                <div style="font-size: 18px; font-weight: 800; color: #c2410c; margin: 2px 0;">{siap_update} Kejadian</div>
+                <div style="font-size: 11px; font-weight: 700; color: #9a3412; text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width:8px; height:8px; border-radius:2px; background:#ea580c; display:inline-block;"></span>Boleh Update (Pembaruan)</div>
+                <div style="font-size: 18px; font-weight: 700; color: #c2410c; margin: 2px 0;">{siap_update} Kejadian</div>
                 <div style="font-size: 11.5px; color: #9a3412;">Pembaruan data logbook yang cocok / siap sinkron</div>
             </div>
             <div style="background: #fffde7; border: 1px solid #fef08a; border-radius: 6px; padding: 10px 14px;">
-                <div style="font-size: 11px; font-weight: 700; color: #a16207; text-transform: uppercase;">🟡 Konfirmasi Staf</div>
-                <div style="font-size: 18px; font-weight: 800; color: #b45309; margin: 2px 0;">{total_kuning} Kejadian</div>
+                <div style="font-size: 11px; font-weight: 700; color: #a16207; text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width:8px; height:8px; border-radius:2px; background:#ca8a04; display:inline-block;"></span>Konfirmasi Staf</div>
+                <div style="font-size: 18px; font-weight: 700; color: #b45309; margin: 2px 0;">{total_kuning} Kejadian</div>
                 <div style="font-size: 11.5px; color: #a16207;">Kawasan Way Kambas / Konservasi</div>
             </div>
             <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px 14px;">
-                <div style="font-size: 11px; font-weight: 700; color: #991b1b; text-transform: uppercase;">🔴 Dilewati (Non-Wewenang)</div>
-                <div style="font-size: 18px; font-weight: 800; color: #dc2626; margin: 2px 0;">{total_dilewati} Kejadian</div>
+                <div style="font-size: 11px; font-weight: 700; color: #991b1b; text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width:8px; height:8px; border-radius:2px; background:#dc2626; display:inline-block;"></span>Dilewati (Non-Wewenang)</div>
+                <div style="font-size: 18px; font-weight: 700; color: #dc2626; margin: 2px 0;">{total_dilewati} Kejadian</div>
                 <div style="font-size: 11.5px; color: #b91c1c;">{dilewati_tgl} &lt; Mei 2026 • {dilewati_karhutla} Karhutla Besar • {dilewati_gempa} Gempa NTT</div>
             </div>
         </div>
@@ -1431,9 +1430,9 @@ if records:
     else:
         filter_options = [
             f"Semua ({len(records)})",
-            f"🟢 Wewenang Magang ({total_siap})",
-            f"🟡 Perlu Konfirmasi ({total_kuning})",
-            f"🔴 Dilewati ({total_dilewati})",
+            f"Wewenang Magang ({total_siap})",
+            f"Perlu Konfirmasi ({total_kuning})",
+            f"Dilewati ({total_dilewati})",
             f"Memenuhi Ambang Batas ({total_bencana})",
             f"Di Bawah Ambang Batas ({total_non_bencana})",
             f"Baru ({siap_baru})",
@@ -1447,11 +1446,11 @@ if records:
     )
 
     # Filtered Records
-    if filter_status.startswith("🟢 Wewenang Magang"):
+    if filter_status.startswith("Wewenang Magang"):
         filtered_records = [r for r in records if "Boleh" in r.get('wewenang_magang', '')]
-    elif filter_status.startswith("🟡 Perlu Konfirmasi"):
+    elif filter_status.startswith("Perlu Konfirmasi"):
         filtered_records = [r for r in records if "Konfirmasi" in r.get('wewenang_magang', '')]
-    elif filter_status.startswith("🔴 Dilewati"):
+    elif filter_status.startswith("Dilewati"):
         filtered_records = [r for r in records if "Dilewati" in r.get('wewenang_magang', '')]
     elif filter_status.startswith("Memenuhi Ambang Batas"):
         filtered_records = [r for r in records if r.get('is_bencana', False)]
@@ -1512,18 +1511,18 @@ if records:
                 <span class="policy-card-title">Aturan Dua Acuan (UPSERT)</span>
             </div>
             <ul class="policy-card-list">
-                <li><b>Acuan 1 (Logbook):</b> Kata <i>'Update'</i> atau warna ➔ <span class="tag-update">UPDATE</span>. Selain itu ➔ <span class="tag-baru">BARU (INSERT)</span>.</li>
-                <li><b>Acuan 2 (Database):</b> Ada di DB ➔ <b>UPDATE</b> baris asli. Belum ada ➔ <b>Dilewati</b> & <span style="color:#dc2626; font-weight:700;">Dilarang Tambah Baru</span>.</li>
-                <li><b>Revisi Hari ke-1:</b> Tanggal dekat (0–2 hari) & belum ada di DB ➔ Dialihkan ke <b>BARU (INSERT)</b>.</li>
+                <li><b>Acuan 1 (Logbook):</b> Kata <i>'Update'</i> atau warna &rarr; <span class="tag-update">UPDATE</span>. Selain itu &rarr; <span class="tag-baru">BARU (INSERT)</span>.</li>
+                <li><b>Acuan 2 (Database):</b> Ada di DB &rarr; <b>UPDATE</b> baris asli. Belum ada &rarr; <b>Dilewati</b> &amp; <span style="color:#dc2626; font-weight:700;">Dilarang Tambah Baru</span>.</li>
+                <li><b>Revisi Hari ke-1:</b> Tanggal dekat (0–2 hari) &amp; belum ada di DB &rarr; Dialihkan ke <b>BARU (INSERT)</b>.</li>
             </ul>
         </div>
         <div class="bnpb-policy-card policy-card-data">
             <div class="policy-card-header">
-                <span class="policy-card-title">Standar Data & Dokumentasi</span>
+                <span class="policy-card-title">Standar Data &amp; Dokumentasi</span>
             </div>
             <ul class="policy-card-list">
                 <li><b>Target Database:</b> Operasional mutlak ke <b>dibi2024</b> (tabel <i>dibimagang</i> hanya untuk uji coba).</li>
-                <li><b>Rumus Korban:</b> Jika hanya tertulis KK ➔ <b>1 KK = 5 Jiwa</b> (jika ada data jiwa eksplisit, gunakan angka jiwa).</li>
+                <li><b>Rumus Korban:</b> Jika hanya tertulis KK &rarr; <b>1 KK = 5 Jiwa</b> (jika ada data jiwa eksplisit, gunakan angka jiwa).</li>
                 <li><b>Link Dokumentasi:</b> Diambil dari seksi <i>Kondisi Mutakhir</i> tanpa mendobel link saat update.</li>
             </ul>
         </div>
@@ -1623,7 +1622,7 @@ if records:
         )
         display_cols = custom_picks if custom_picks else ['pilih', 'is_bencana', 'alasan_ambang_batas', 'wewenang_magang', 'status_tipe', 'detection_reason', 'nama_kejadian']
 
-    st.subheader(f"📋 Review & Edit Dataframe ({len(filtered_records)} Baris | {len(display_cols)} Kolom Ditampilkan)")
+    st.subheader(f"Review & Edit Dataframe ({len(filtered_records)} Baris | {len(display_cols)} Kolom Ditampilkan)")
     st.caption(f"Operator sesi: **{current_operator or 'Tidak disetel'}** | Kolom nomor di sisi kiri merupakan indeks utama yang sejajar selurus dengan setiap baris data.")
 
     for r in filtered_records:
@@ -1774,31 +1773,31 @@ if records:
                 column_config_dict[c] = st.column_config.TextColumn(c)
 
     tab_cocok, tab_edit = st.tabs([
-        "🎨 Tampilan Visual Pencocokan (Blok Warna Merah / Kuning / Biru / Hijau)",
-        "✏️ Mode Grid Editor (Interaktif / Centang Kejadian)"
+        "Tampilan Visual Pencocokan (Blok Warna)",
+        "Mode Grid Editor (Interaktif / Centang Kejadian)"
     ])
 
     with tab_cocok:
         st.markdown(textwrap.dedent("""
-            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                <div style="font-size: 13px; font-weight: 700; color: #0f172a;">
-                    🔍 Panduan Warna Pencocokan (Acuan 1 & 2):
+            <div style="background: #ffffff; border: 1px solid #d5dce4; border-radius: 6px; padding: 10px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <div style="font-size: 13px; font-weight: 700; color: #111827;">
+                    Panduan Warna Pencocokan (Acuan 1 &amp; 2):
                 </div>
-                <div style="display: flex; gap: 10px; font-size: 12px; flex-wrap: wrap;">
-                    <span style="background: #ffcdd2; color: #b71c1c; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1px solid #ef9a9a;">
-                        🔴 Blok MERAH: DILEWATI (&lt; Mei 2026 / Karhutla Besar / Gempa NTT)
+                <div style="display: flex; gap: 8px; font-size: 12px; flex-wrap: wrap;">
+                    <span style="background: #ffcdd2; color: #b71c1c; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #ef9a9a; display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #b71c1c; display: inline-block;"></span>Blok MERAH: DILEWATI (&lt; Mei 2026 / Karhutla Besar / Gempa NTT)
                     </span>
-                    <span style="background: #fff9c4; color: #854d0e; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1px solid #fde047;">
-                        🟡 Blok KUNING: KONFIRMASI STAF (Way Kambas)
+                    <span style="background: #fff9c4; color: #854d0e; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #fde047; display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #a16207; display: inline-block;"></span>Blok KUNING: KONFIRMASI STAF (Way Kambas)
                     </span>
-                    <span style="background: #dbeafe; color: #1e3a8a; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1px solid #93c5fd;">
-                        🔵 Blok BIRU: BARIS UPDATE
+                    <span style="background: #dbeafe; color: #1e3a8a; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #93c5fd; display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #1e40af; display: inline-block;"></span>Blok BIRU: BARIS UPDATE
                     </span>
-                    <span style="background: #fed7aa; color: #7c2d12; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1.5px solid #f97316;">
-                        🟠 Blok ORANYE: BAGIAN / KOLOM YANG DI-UPDATE
+                    <span style="background: #fed7aa; color: #7c2d12; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1.5px solid #f97316; display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #c2410c; display: inline-block;"></span>Blok ORANYE: BAGIAN / KOLOM YANG DI-UPDATE
                     </span>
-                    <span style="background: #e8f5e9; color: #166534; font-weight: 700; padding: 3px 10px; border-radius: 4px; border: 1px solid #a5d6a7;">
-                        🟢 Blok HIJAU: BARU (INSERT)
+                    <span style="background: #e8f5e9; color: #166534; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #a5d6a7; display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #15803d; display: inline-block;"></span>Blok HIJAU: BARU (INSERT)
                     </span>
                 </div>
             </div>
@@ -1885,7 +1884,7 @@ if records:
             st.info("Tidak ada kejadian berstatus Update pada filter saat ini.")
         else:
             for rec in update_rows:
-                st.markdown(f"#### 🔵 Kejadian #{rec.get('no')} - {rec.get('nama_kejadian')} ({rec.get('nama_kabupaten', '')})")
+                st.markdown(f"#### Kejadian #{rec.get('no')} - {rec.get('nama_kejadian')} ({rec.get('nama_kabupaten', '')})")
                 st.caption(f"Diinputkan oleh: **{rec.get('created_by', '-')}** | Diproses oleh: **{rec.get('modified_by', '-')}**")
                 if rec.get('update_note'):
                     st.markdown(f"**Waktu Update:** `{rec.get('update_note')}`")
@@ -1893,7 +1892,7 @@ if records:
                 upd_cols = rec.get('updated_fields') or []
                 if upd_cols:
                     badges_html = " ".join(
-                        f'<span style="background:#fed7aa; color:#7c2d12; font-weight:700; padding:2px 8px; border-radius:4px; border:1px solid #f97316; font-size:12px; margin-right:4px;">🟠 {col}</span>'
+                        f'<span style="background:#fed7aa; color:#7c2d12; font-weight:600; padding:2px 8px; border-radius:4px; border:1px solid #f97316; font-size:12px; margin-right:4px;">{col}</span>'
                         for col in upd_cols
                     )
                     st.markdown(f"**Bagian / Kolom yang Di-Update:**<br>{badges_html}", unsafe_allow_html=True)
@@ -1952,7 +1951,7 @@ if records:
 
         db_col_info1, db_col_info2 = st.columns([7, 3])
         with db_col_info1:
-            st.info(f"📍 **Target Koneksi:** `postgresql://{db_user}@{db_host}:{db_port}/{db_name}` &bull; Tabel: `\"{db_schema}\".\"{db_table}\"` &bull; Jumlah Dipilih: **{selected_total} baris** (dari total {total_records})")
+            st.info(f"**Target Koneksi:** `postgresql://{db_user}@{db_host}:{db_port}/{db_name}` &bull; Tabel: `\"{db_schema}\".\"{db_table}\"` &bull; Jumlah Dipilih: **{selected_total} baris** (dari total {total_records})")
         with db_col_info2:
             st.metric("Total Akan Diproses", f"{selected_total} baris", delta=f"-{total_records - selected_total} dilewati" if total_records > selected_total else None)
 
@@ -2152,13 +2151,13 @@ if records:
     with st.expander("Panduan Langkah Impor SQL ke QGIS / PostgreSQL", expanded=False):
         st.markdown("""
         **Langkah Impor ke QGIS (`input_dibi_magang`):**
-        1. Buka **QGIS** ➡️ Buka project `input_dibi_magang`.
-        2. Di menu atas QGIS: klik **Database** ➡️ **DB Manager...**
-        3. Pada panel sebelah kiri: klik **PostGIS** ➡️ klik koneksi **`tanggap_darurat`** (`10.224.18.134:5432`).
+        1. Buka **QGIS** dan buka project `input_dibi_magang`.
+        2. Di menu atas QGIS: klik **Database** > **DB Manager...**
+        3. Pada panel sebelah kiri: klik **PostGIS** > klik koneksi **`tanggap_darurat`** (`10.224.18.134:5432`).
         4. Klik tombol **SQL Window (F2)** (ikon kertas kunci pas).
         5. Klik ikon **Open File** (buka file `.sql` yang baru saja Anda unduh) atau salin isinya ke editor query.
         6. Klik tombol **Execute (F5)** hingga muncul keterangan *Query returned successfully*.
-        7. Tutup DB Manager ➡️ Buka **Attribute Table** layer `dibi2024` ➡️ Klik tombol **Refresh (F5)**. Data langsung terisi lengkap!
+        7. Tutup DB Manager > buka **Attribute Table** layer `dibi2024` > klik tombol **Refresh (F5)**. Data langsung terisi lengkap.
         """)
 
 else:

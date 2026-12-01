@@ -62,9 +62,9 @@ def test_connection(host="10.224.18.134", port=5432, dbname="dibi", user="", pas
             connect_timeout=timeout
         )
         conn.close()
-        return True, f"✅ Berhasil terhubung ke database '{dbname}' di {host}:{port}!"
+        return True, f"Berhasil terhubung ke database '{dbname}' di {host}:{port}."
     except Exception as e:
-        return False, f"❌ Gagal terhubung ke database: {str(e)}"
+        return False, f"Gagal terhubung ke database: {str(e)}"
 
 def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="dibi", user="", password="", schema="pdsi_staging", table="dibi2024", current_operator=""):
     """
@@ -108,7 +108,7 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
                 if not rec.get('id'):
                     rec['id'] = str(uuid.uuid4())
                 if not rec.get('detection_reason'):
-                    rec['detection_reason'] = "🟢 INPUT BARU (INSERT): Tidak ada keterangan update/rekap di logbook"
+                    rec['detection_reason'] = "INPUT BARU (INSERT): Tidak ada keterangan update/rekap di logbook"
                 if not rec.get('diff_summary'):
                     rec['diff_summary'] = "Data Laporan Baru (Siap INSERT)"
                 rec['created_by'] = current_operator
@@ -203,7 +203,7 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
                 rec['existing_db_id'] = str(existing_id)
                 rec['db_created_by'] = db_row[1]
                 rec['db_created_at'] = str(db_row[2]) if db_row[2] else None
-                rec['detection_reason'] = f"🟠 UPDATE: Riwayat Cocok dengan DB (UUID: {existing_id})"
+                rec['detection_reason'] = f"UPDATE: Riwayat Cocok dengan DB (UUID: {existing_id})"
 
                 # Komparasi teliti isi dalam data (Diff: DB vs Logbook Baru)
                 diffs = []
@@ -214,52 +214,52 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
 
                 m_db, m_lb = db_row[3] or 0, rec.get('meninggal', 0)
                 if m_lb != m_db:
-                    diffs.append(f"Meninggal: {m_db} ➔ {m_lb}")
+                    diffs.append(f"Meninggal: {m_db} -> {m_lb}")
                     mark_upd('meninggal')
 
                 h_db, h_lb = db_row[4] or 0, rec.get('hilang_', 0)
                 if h_lb != h_db:
-                    diffs.append(f"Hilang: {h_db} ➔ {h_lb}")
+                    diffs.append(f"Hilang: {h_db} -> {h_lb}")
                     mark_upd('hilang_')
 
                 l_db, l_lb = db_row[5] or 0, rec.get('luka_sakit_', 0)
                 if l_lb != l_db:
-                    diffs.append(f"Luka/Sakit: {l_db} ➔ {l_lb}")
+                    diffs.append(f"Luka/Sakit: {l_db} -> {l_lb}")
                     mark_upd('luka_sakit_')
 
                 u_db, u_lb = db_row[6] or 0, rec.get('mengungsi_', 0)
                 if u_lb != u_db:
-                    diffs.append(f"Mengungsi: {u_db:,} ➔ {u_lb:,}")
+                    diffs.append(f"Mengungsi: {u_db:,} -> {u_lb:,}")
                     mark_upd('mengungsi_')
 
                 d_db, d_lb = db_row[7] or 0, rec.get('menderita_', 0)
                 if d_lb != d_db:
-                    diffs.append(f"Menderita: {d_db:,} ➔ {d_lb:,}")
+                    diffs.append(f"Menderita: {d_db:,} -> {d_lb:,}")
                     mark_upd('menderita_')
 
                 rb_db, rb_lb = db_row[8] or 0, rec.get('rumah_rusak_berat', 0)
                 if rb_lb != rb_db:
-                    diffs.append(f"Rumah RB: {rb_db} ➔ {rb_lb}")
+                    diffs.append(f"Rumah RB: {rb_db} -> {rb_lb}")
                     mark_upd('rumah_rusak_berat')
 
                 rs_db, rs_lb = db_row[9] or 0, rec.get('rumah_rusak_sedang', 0)
                 if rs_lb != rs_db:
-                    diffs.append(f"Rumah RS: {rs_db} ➔ {rs_lb}")
+                    diffs.append(f"Rumah RS: {rs_db} -> {rs_lb}")
                     mark_upd('rumah_rusak_sedang')
 
                 rr_db, rr_lb = db_row[10] or 0, rec.get('rumah_rusak_ringan', 0)
                 if rr_lb != rr_db:
-                    diffs.append(f"Rumah RR: {rr_db} ➔ {rr_lb}")
+                    diffs.append(f"Rumah RR: {rr_db} -> {rr_lb}")
                     mark_upd('rumah_rusak_ringan')
 
                 tr_db, tr_lb = db_row[11] or 0, rec.get('rumah_trdm', 0)
                 if tr_lb != tr_db:
-                    diffs.append(f"Rumah Terendam: {tr_db} ➔ {tr_lb}")
+                    diffs.append(f"Rumah Terendam: {tr_db} -> {tr_lb}")
                     mark_upd('rumah_trdm')
 
                 lh_db, lh_lb = float(db_row[12] or 0.0), float(rec.get('lahan_hektar', 0.0))
                 if abs(lh_lb - lh_db) > 0.01:
-                    diffs.append(f"Lahan Terbakar: {lh_db:.2f} Ha ➔ {lh_lb:.2f} Ha")
+                    diffs.append(f"Lahan Terbakar: {lh_db:.2f} Ha -> {lh_lb:.2f} Ha")
                     mark_upd('lahan_hektar')
 
                 kr_db = (db_row[13] or '').strip()
@@ -370,7 +370,7 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
                 
                 diff_txt = f" ({delta_days} hari setelah kejadian)" if delta_days else ""
                 upd_label = rec.get('update_note') or 'Logbook'
-                rec['detection_reason'] = f"🟠 UPDATE: Tanda Pembaruan Terdeteksi di Logbook ({upd_label}) | Belum ada di DB {table}{diff_txt}"
+                rec['detection_reason'] = f"UPDATE: Tanda Pembaruan Terdeteksi di Logbook ({upd_label}) | Belum ada di DB {table}{diff_txt}"
                 rec['diff_summary'] = f"Data pembaruan logbook (Belum tercatat di database {table})"
                 
                 rec['created_by'] = current_operator
@@ -389,14 +389,14 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
                 rec['is_update'] = True
                 rec['db_exists'] = False
                 upd_label = rec.get('update_note') or 'Logbook'
-                rec['detection_reason'] = f"🟠 UPDATE: Tanda Pembaruan Terdeteksi di Logbook ({upd_label}) (Mode Standby/Offline)"
+                rec['detection_reason'] = f"UPDATE: Tanda Pembaruan Terdeteksi di Logbook ({upd_label}) (Mode Standby/Offline)"
                 rec['diff_summary'] = "Mode Standby/Offline: Mengikuti tanda dokumen logbook"
             else:
                 rec['status_tipe'] = 'BARU'
                 rec['is_update'] = False
                 rec['db_exists'] = False
                 if not rec.get('detection_reason'):
-                    rec['detection_reason'] = "🟢 INPUT BARU (INSERT): Laporan kejadian bencana baru di logbook"
+                    rec['detection_reason'] = "INPUT BARU (INSERT): Laporan kejadian bencana baru di logbook"
                 if not rec.get('diff_summary'):
                     rec['diff_summary'] = "Data Baru (Siap INSERT)"
 
@@ -409,7 +409,7 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
                 rec['is_update'] = False
                 rec['db_exists'] = False
                 if not rec.get('detection_reason'):
-                    rec['detection_reason'] = "🟢 INPUT BARU (INSERT): Laporan kejadian bencana baru di logbook"
+                    rec['detection_reason'] = "INPUT BARU (INSERT): Laporan kejadian bencana baru di logbook"
                 if not rec.get('diff_summary'):
                     rec['diff_summary'] = "Data Baru (Siap INSERT)"
 
@@ -655,13 +655,13 @@ def execute_direct_upsert(records, host="10.224.18.134", port=5432, dbname="dibi
         cur.close()
         conn.close()
 
-        return True, updated_count, inserted_count, f"✅ Transaksi UPSERT sukses! Berhasil meng-UPDATE {updated_count} kejadian lama dan meng-INSERT {inserted_count} kejadian baru ke tabel '{schema}.{table}'."
+        return True, updated_count, inserted_count, f"Transaksi UPSERT sukses: {updated_count} kejadian diperbarui dan {inserted_count} kejadian baru ditambahkan ke '{schema}.{table}'."
 
     except Exception as e:
         if 'conn' in locals() and conn:
             conn.rollback()
             conn.close()
-        return False, 0, 0, f"❌ Terjadi kesalahan saat UPSERT ke database: {str(e)}"
+        return False, 0, 0, f"Terjadi kesalahan saat UPSERT ke database: {str(e)}"
 
 def save_dataframe_to_db(df: pd.DataFrame, host="10.224.18.134", port=5432, dbname="dibi", user="", password="", schema="pdsi_staging", table="dibi2024", if_exists="append"):
     """
