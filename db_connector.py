@@ -89,41 +89,53 @@ def _impact_signature(rec_or_vals):
 def _find_existing_duplicate_for_insert(cur, schema, table, rec):
     """
     Cek ke tabel target apakah kejadian BARU sudah tercatat di DB
-    berdasarkan wilayah (id_sdi/kab_kota), jenis bencana, tanggal, jam, kecamatan/desa,
+    berdasarkan wilayah (id_sdi/kab_kota, termasuk format tanpa titik),
+    jenis bencana (atau kode serumpun), tanggal (+-1 hari), jam, kecamatan/desa,
     dampak, dan kemiripan kronologis agar tidak terjadi double input.
     Mengembalikan tuple (existing_id, created_by) jika duplikat ditemukan, else None.
     """
     dt_str = rec.get('dt')
     dt_date = dt_str.split(' ')[0] if dt_str else None
     kode_bencana = rec.get('kode_bencana')
-    id_sdi = rec.get('id_sdi')
+    id_sdi = str(rec.get('id_sdi') or '').strip()
+    id_sdi_nodot = id_sdi.replace('.', '') if id_sdi else ''
     kab = (rec.get('nama_kabupaten') or '').strip()
+    kab_clean = re.sub(r'^(Kab\.|Kota|Kabupaten)\s*', '', kab, flags=re.IGNORECASE).strip()
 
-    if not dt_date or not kode_bencana or (not id_sdi and not kab):
+    if not dt_date or not kode_bencana or (not id_sdi and not kab_clean):
         return None
 
     if id_sdi:
-        cur.execute(f"""
-            SELECT id, dt, jam, kecamatan, desa, kronologis,
-                   meninggal, hilang_, luka_sakit_, mengungsi_, menderita_,
-                   rumah_rusak_berat, rumah_rusak_sedang, rumah_rusak_ringan, rumah_trdm,
-                   lahan_hektar, created_by
-            FROM {schema}.{table}
-            WHERE (id_sdi = %s OR kab_kota = %s)
-              AND kode_bencana = %s
-              AND dt::date = %s;
-        """, (str(id_sdi), str(id_sdi), kode_bencana, dt_date))
+        if kab_clean:
+            cur.execute(f"""
+                SELECT id, dt, jam, kecamatan, desa, kronologis,
+                       meninggal, hilang_, luka_sakit_, mengungsi_, menderita_,
+                       rumah_rusak_berat, rumah_rusak_sedang, rumah_rusak_ringan, rumah_trdm,
+                       lahan_hektar, created_by, kode_bencana
+                FROM {schema}.{table}
+                WHERE (id_sdi IN (%s, %s) OR kab_kota IN (%s, %s) OR kab_kota ILIKE %s)
+                  AND dt::date BETWEEN (%s::date - INTERVAL '1 day') AND (%s::date + INTERVAL '1 day');
+            """, (id_sdi, id_sdi_nodot, id_sdi, id_sdi_nodot, f"%{kab_clean}%", dt_date, dt_date))
+        else:
+            cur.execute(f"""
+                SELECT id, dt, jam, kecamatan, desa, kronologis,
+                       meninggal, hilang_, luka_sakit_, mengungsi_, menderita_,
+                       rumah_rusak_berat, rumah_rusak_sedang, rumah_rusak_ringan, rumah_trdm,
+                       lahan_hektar, created_by, kode_bencana
+                FROM {schema}.{table}
+                WHERE (id_sdi IN (%s, %s) OR kab_kota IN (%s, %s))
+                  AND dt::date BETWEEN (%s::date - INTERVAL '1 day') AND (%s::date + INTERVAL '1 day');
+            """, (id_sdi, id_sdi_nodot, id_sdi, id_sdi_nodot, dt_date, dt_date))
     else:
         cur.execute(f"""
             SELECT id, dt, jam, kecamatan, desa, kronologis,
                    meninggal, hilang_, luka_sakit_, mengungsi_, menderita_,
                    rumah_rusak_berat, rumah_rusak_sedang, rumah_rusak_ringan, rumah_trdm,
-                   lahan_hektar, created_by
+                   lahan_hektar, created_by, kode_bencana
             FROM {schema}.{table}
             WHERE kab_kota ILIKE %s
-              AND kode_bencana = %s
-              AND dt::date = %s;
-        """, (f"%{kab}%", kode_bencana, dt_date))
+              AND dt::date BETWEEN (%s::date - INTERVAL '1 day') AND (%s::date + INTERVAL '1 day');
+        """, (f"%{kab_clean}%", dt_date, dt_date))
 
     rows = cur.fetchall()
     if not rows:
@@ -135,6 +147,7 @@ def _find_existing_duplicate_for_insert(cur, schema, table, rec):
     rec_kron = re.sub(r'\s+', ' ', str(rec.get('kronologis') or '').lower()).strip()[:400]
     rec_imp = _impact_signature(rec)
     kec_tokens_a = set(rec_kec.split())
+    rec_code_int = int(kode_bencana or 0)
 
     for row in rows:
         db_kec = _norm_area_text(row[3])
@@ -142,6 +155,10 @@ def _find_existing_duplicate_for_insert(cur, schema, table, rec):
         db_hhmm = _extract_hhmm(row[1], row[2])
         db_kron = re.sub(r'\s+', ' ', str(row[5] or '').lower()).strip()[:400]
         db_imp = _impact_signature(row[6:16])
+        db_code_int = int(row[17] or 0) if len(row) > 17 else rec_code_int
+        same_code = (db_code_int == rec_code_int)
+        same_family = same_code or (str(db_code_int)[:3] == str(rec_code_int)[:3])
+        same_day = (str(row[1] or '')[:10] == dt_date)
 
         kron_sim = SequenceMatcher(None, rec_kron, db_kron).ratio() if (rec_kron and db_kron) else 0.0
         imp_same = (rec_imp == db_imp)
@@ -152,12 +169,20 @@ def _find_existing_duplicate_for_insert(cur, schema, table, rec):
         desa_match = bool(rec_desa and db_desa and (rec_desa == db_desa or rec_desa in db_desa or db_desa in rec_desa))
         kec_conflict = bool(rec_kec and db_kec and not kec_match)
 
-        is_dup = (
-            kron_sim >= 0.85
-            or ((kec_match or desa_match) and (time_same or kron_sim >= 0.65 or imp_same))
-            or (not kec_conflict and time_same and (imp_same or kron_sim >= 0.60))
-            or (not rec_kec and not db_kec and imp_same and (not rec_hhmm or not db_hhmm or time_same))
-        )
+        if same_code and same_day:
+            is_dup = (
+                kron_sim >= 0.85
+                or ((kec_match or desa_match) and (time_same or kron_sim >= 0.65 or imp_same))
+                or (not kec_conflict and time_same and (imp_same or kron_sim >= 0.60))
+                or (not rec_kec and not db_kec and imp_same and (not rec_hhmm or not db_hhmm or time_same))
+            )
+        else:
+            # Toleransi +-1 hari atau kode bencana serumpun (misal 1010 vs 1013) dengan syarat kemiripan ketat
+            is_dup = (
+                kron_sim >= 0.78
+                or (same_family and (kec_match or desa_match) and (imp_same or time_same or kron_sim >= 0.60))
+            )
+
         if is_dup:
             return str(row[0]), row[16]
 
@@ -477,7 +502,36 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
 
                 rec['updated_fields'] = updated_fields
                 rec['db_diffs'] = diffs
-                rec['diff_summary'] = "; ".join(diffs) if diffs else "Data logbook identik dengan database (sudah mutakhir)"
+
+                # Cek apakah DB sudah punya angka lebih mutakhir (logbook lama tidak perlu update mundur)
+                # atau sudah identik dengan DB (tidak ada perubahan sama sekali)
+                num_pairs = [
+                    (db_row[3] or 0, rec.get('meninggal', 0)),
+                    (db_row[4] or 0, rec.get('hilang_', 0)),
+                    (db_row[5] or 0, rec.get('luka_sakit_', 0)),
+                    (db_row[6] or 0, rec.get('mengungsi_', 0)),
+                    (db_row[7] or 0, rec.get('menderita_', 0)),
+                    (db_row[8] or 0, rec.get('rumah_rusak_berat', 0)),
+                    (db_row[9] or 0, rec.get('rumah_rusak_sedang', 0)),
+                    (db_row[10] or 0, rec.get('rumah_rusak_ringan', 0)),
+                    (db_row[11] or 0, rec.get('rumah_trdm', 0)),
+                    (float(db_row[12] or 0.0), float(rec.get('lahan_hektar', 0.0))),
+                ]
+                any_db_higher = any((db_v - lb_v) > 0.01 for db_v, lb_v in num_pairs)
+                any_lb_higher = any((lb_v - db_v) > 0.01 for db_v, lb_v in num_pairs)
+
+                rec['is_db_up_to_date'] = (len(diffs) == 0)
+                rec['is_db_newer'] = bool(any_db_higher and not any_lb_higher)
+                rec['is_duplicate_in_db'] = (rec['is_db_up_to_date'] or rec['is_db_newer'])
+
+                if rec['is_db_newer']:
+                    rec['detection_reason'] = f"SUDAH ADA DI DB (DB LEBIH BARU): Data di {table} sudah lebih mutakhir (UUID: {existing_id}) - Dilewati"
+                    rec['diff_summary'] = "[DB LEBIH BARU — TIDAK UPDATE MUNDUR] " + "; ".join(diffs)
+                elif rec['is_db_up_to_date']:
+                    rec['detection_reason'] = f"SUDAH MUTAKHIR DI DB: Data identik dengan {table} (UUID: {existing_id}) - Dilewati"
+                    rec['diff_summary'] = "Data logbook identik dengan database (sudah mutakhir)"
+                else:
+                    rec['diff_summary'] = "; ".join(diffs)
 
                 # Aturan Audit: created_by asli DB dipertahankan, modified_by diisi operator sesi ini
                 rec['created_by'] = db_row[1] or current_operator
@@ -491,6 +545,9 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
                 rec['is_update'] = True
                 rec['db_exists'] = False
                 rec['existing_db_id'] = None
+                rec['is_duplicate_in_db'] = False
+                rec['is_db_newer'] = False
+                rec['is_db_up_to_date'] = False
                 if not rec.get('id'):
                     rec['id'] = str(uuid.uuid4())
                 
@@ -507,6 +564,9 @@ def check_and_match_database(records, host="10.224.18.134", port=5432, dbname="d
     except Exception as e:
         print(f"Warning check_and_match_database: {e}")
         for rec in records:
+            rec['is_duplicate_in_db'] = False
+            rec['is_db_newer'] = False
+            rec['is_db_up_to_date'] = False
             dt_inc_date = parse_indo_date(rec.get('dt'))
             dt_upd_date = parse_indo_date(rec.get('update_note')) or parse_indo_date(rec.get('_source_file'))
             delta_days = abs((dt_upd_date - dt_inc_date).days) if (dt_inc_date and dt_upd_date) else None

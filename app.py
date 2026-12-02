@@ -130,6 +130,10 @@ def get_magang_permission_tag(r, is_admin_mode=False):
     """
     st_type = str(r.get('status_tipe', 'BARU')).upper()
 
+    if r.get('is_db_newer'):
+        return "Sudah Ada di DB (DB Lebih Baru)"
+    if r.get('is_db_up_to_date'):
+        return "Sudah Ada di DB (Sudah Mutakhir)"
     if r.get('is_duplicate_in_db') and st_type != 'UPDATE':
         return "Sudah Ada di DB (Dilewati)"
 
@@ -1851,8 +1855,8 @@ if records:
 
                 styles.iloc[i, :] = base_style
 
-                # Khusus baris UPDATE: blok sel spesifik yang mengalami perubahan/update dengan ORANYE TEBAL
-                if st_val == 'UPDATE':
+                # Khusus baris UPDATE yang masih aktif perlu di-update: blok sel spesifik dengan ORANYE TEBAL
+                if st_val == 'UPDATE' and not is_duplikat:
                     upd_cell_style = (
                         'background-color: #fed7aa; color: #7c2d12; font-weight: 700; border-bottom: 2px solid #f97316;'
                         if not (is_dilewati or is_kuning)
