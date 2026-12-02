@@ -131,7 +131,7 @@ def get_magang_permission_tag(r, is_admin_mode=False):
     st_type = str(r.get('status_tipe', 'BARU')).upper()
 
     if r.get('is_duplicate_in_db') and st_type != 'UPDATE':
-        return "Dilewati (Sudah Ada di DB)"
+        return "Sudah Ada di DB (Dilewati)"
 
     if is_admin_mode:
         if st_type == 'UPDATE':
@@ -1306,7 +1306,8 @@ if records:
     siap_update = sum(1 for r in records if "Boleh Update" in r.get('wewenang_magang', ''))
     total_siap = siap_baru + siap_update
     total_kuning = sum(1 for r in records if "Konfirmasi" in r.get('wewenang_magang', ''))
-    total_dilewati = sum(1 for r in records if "Dilewati" in r.get('wewenang_magang', ''))
+    total_duplikat_db = sum(1 for r in records if r.get('is_duplicate_in_db') or "Sudah Ada di DB" in r.get('wewenang_magang', ''))
+    total_dilewati = sum(1 for r in records if "Dilewati" in r.get('wewenang_magang', '') and "Sudah Ada di DB" not in r.get('wewenang_magang', ''))
 
     dilewati_tgl = sum(1 for r in records if "< Mei 2026" in r.get('wewenang_magang', ''))
     dilewati_karhutla = sum(1 for r in records if "Karhutla Besar" in r.get('wewenang_magang', ''))
@@ -1369,6 +1370,11 @@ if records:
                 <div style="font-size: 18px; font-weight: 700; color: #dc2626; margin: 2px 0;">{total_dilewati} Kejadian</div>
                 <div style="font-size: 11.5px; color: #b91c1c;">{dilewati_tgl} &lt; Mei 2026 • {dilewati_karhutla} Karhutla Besar • {dilewati_gempa} Gempa NTT</div>
             </div>
+            {f'''<div style="background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 6px; padding: 10px 14px;">
+                <div style="font-size: 11px; font-weight: 700; color: #5b21b6; text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><span style="width:8px; height:8px; border-radius:2px; background:#7c3aed; display:inline-block;"></span>Sudah Ada di DB</div>
+                <div style="font-size: 18px; font-weight: 700; color: #6d28d9; margin: 2px 0;">{total_duplikat_db} Kejadian</div>
+                <div style="font-size: 11.5px; color: #5b21b6;">Tercatat di {db_table} (dilewati agar tidak duplikat)</div>
+            </div>''' if total_duplikat_db > 0 else ''}
         </div>
     </div>
     """
@@ -1428,6 +1434,7 @@ if records:
     if is_admin_mode:
         filter_options = [
             f"Semua ({len(records)})",
+            f"Sudah Ada di DB ({total_duplikat_db})",
             f"Memenuhi Ambang Batas ({total_bencana})",
             f"Di Bawah Ambang Batas ({total_non_bencana})",
             f"Baru ({siap_baru})",
@@ -1438,7 +1445,8 @@ if records:
             f"Semua ({len(records)})",
             f"Wewenang Magang ({total_siap})",
             f"Perlu Konfirmasi ({total_kuning})",
-            f"Dilewati ({total_dilewati})",
+            f"Dilewati Non-Wewenang ({total_dilewati})",
+            f"Sudah Ada di DB ({total_duplikat_db})",
             f"Memenuhi Ambang Batas ({total_bencana})",
             f"Di Bawah Ambang Batas ({total_non_bencana})",
             f"Baru ({siap_baru})",
@@ -1456,8 +1464,10 @@ if records:
         filtered_records = [r for r in records if "Boleh" in r.get('wewenang_magang', '')]
     elif filter_status.startswith("Perlu Konfirmasi"):
         filtered_records = [r for r in records if "Konfirmasi" in r.get('wewenang_magang', '')]
+    elif filter_status.startswith("Sudah Ada di DB"):
+        filtered_records = [r for r in records if r.get('is_duplicate_in_db') or "Sudah Ada di DB" in r.get('wewenang_magang', '')]
     elif filter_status.startswith("Dilewati"):
-        filtered_records = [r for r in records if "Dilewati" in r.get('wewenang_magang', '')]
+        filtered_records = [r for r in records if "Dilewati" in r.get('wewenang_magang', '') and "Sudah Ada di DB" not in r.get('wewenang_magang', '')]
     elif filter_status.startswith("Memenuhi Ambang Batas"):
         filtered_records = [r for r in records if r.get('is_bencana', False)]
     elif filter_status.startswith("Di Bawah Ambang Batas"):
@@ -1791,7 +1801,10 @@ if records:
                 </div>
                 <div style="display: flex; gap: 8px; font-size: 12px; flex-wrap: wrap;">
                     <span style="background: #ffcdd2; color: #b71c1c; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #ef9a9a; display: inline-flex; align-items: center; gap: 6px;">
-                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #b71c1c; display: inline-block;"></span>Blok MERAH: DILEWATI (&lt; Mei 2026 / Karhutla Besar / Gempa NTT)
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #b71c1c; display: inline-block;"></span>Blok MERAH: DILEWATI NON-WEWENANG (&lt; Mei 2026 / Karhutla Besar / Gempa NTT)
+                    </span>
+                    <span style="background: #ede9fe; color: #5b21b6; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #c4b5fd; display: inline-flex; align-items: center; gap: 6px;">
+                        <span style="width: 8px; height: 8px; border-radius: 2px; background: #7c3aed; display: inline-block;"></span>Blok UNGU: SUDAH ADA DI DB (DUPLIKAT)
                     </span>
                     <span style="background: #fff9c4; color: #854d0e; font-weight: 600; padding: 3px 10px; border-radius: 4px; border: 1px solid #fde047; display: inline-flex; align-items: center; gap: 6px;">
                         <span style="width: 8px; height: 8px; border-radius: 2px; background: #a16207; display: inline-block;"></span>Blok KUNING: KONFIRMASI STAF (Way Kambas)
@@ -1811,6 +1824,7 @@ if records:
 
         upd_fields_by_pos = [set(r.get('updated_fields') or []) for r in filtered_records]
         status_by_pos = [str(r.get('status_tipe', '')).upper() for r in filtered_records]
+        dup_by_pos = [bool(r.get('is_duplicate_in_db', False)) for r in filtered_records]
 
         def style_dataframe_all(df):
             styles = pd.DataFrame('', index=df.index, columns=df.columns)
@@ -1820,10 +1834,13 @@ if records:
                 st_val = status_by_pos[i] if i < len(status_by_pos) else (str(df.iloc[i]['status_tipe']).upper() if 'status_tipe' in cols else '')
                 upd_cols = upd_fields_by_pos[i] if i < len(upd_fields_by_pos) else set()
 
-                is_dilewati = ('Dilewati' in w or '🔴' in w)
+                is_duplikat = (dup_by_pos[i] if i < len(dup_by_pos) else False) or ('Sudah Ada di DB' in w)
+                is_dilewati = (not is_duplikat) and ('Dilewati' in w or '🔴' in w)
                 is_kuning = ('Konfirmasi' in w or '🟡' in w)
 
-                if is_dilewati:
+                if is_duplikat:
+                    base_style = 'background-color: #ede9fe; color: #5b21b6; font-weight: 600;'
+                elif is_dilewati:
                     base_style = 'background-color: #ffcdd2; color: #b71c1c; font-weight: bold;'
                 elif is_kuning:
                     base_style = 'background-color: #fff9c4; color: #854d0e; font-weight: bold;'
